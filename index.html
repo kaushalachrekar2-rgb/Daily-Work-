@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
   <style>
-    /* ---------- CSS Reset & Base ---------- */
+    /* ---------- Reset & Base ---------- */
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
@@ -76,79 +76,41 @@
 
     /* ---------- Login Screen ---------- */
     #loginScreen {
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: fixed; inset: 0; z-index: 500;
+      display: flex; align-items: center; justify-content: center;
       padding: 24px;
       background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
     }
-
     .login-card {
       background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(20px);
       border-radius: var(--radius-lg);
       padding: 36px 28px;
-      width: 100%;
-      max-width: 420px;
+      width: 100%; max-width: 420px;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
       animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
     .login-logo {
-      text-align: center;
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
+      text-align: center; font-size: 1.75rem; font-weight: 700;
+      letter-spacing: -0.02em; margin-bottom: 6px;
     }
-
     .login-logo span { color: var(--primary); }
-
-    .login-sub {
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      margin-bottom: 28px;
-    }
-
+    .login-sub { text-align: center; color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 28px; }
     .login-btn {
       background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-      color: white;
-      padding: 14px;
-      border: none;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      width: 100%;
-      transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      color: white; padding: 14px; border: none;
+      border-radius: var(--radius-sm); font-weight: 600; font-size: 0.95rem;
+      cursor: pointer; width: 100%; transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
       font-family: var(--font);
     }
-
-    .login-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
-    }
-
+    .login-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4); }
     .login-btn:disabled { opacity: 0.7; cursor: not-allowed; }
-
     .login-error {
-      background: var(--danger-soft);
-      color: var(--danger);
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.8rem;
-      margin-bottom: 16px;
-      display: none;
+      background: var(--danger-soft); color: var(--danger);
+      padding: 10px 14px; border-radius: var(--radius-sm);
+      font-size: 0.8rem; margin-bottom: 16px; display: none;
     }
-
     .login-error.show { display: block; }
 
     /* ---------- App Shell ---------- */
@@ -157,107 +119,56 @@
 
     /* ---------- Header ---------- */
     .app-header {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border-bottom: 1px solid var(--border);
       padding: 12px 0;
-      position: sticky;
-      top: 0;
-      z-index: 30;
+      position: sticky; top: 0; z-index: 30;
       backdrop-filter: blur(12px);
     }
-
-    .header-inner { display: flex; align-items: center; justify-content: space-between; }
-
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .logo {
-      font-weight: 700;
-      font-size: 1.35rem;
-      letter-spacing: -0.02em;
+      font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em;
       background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      -webkit-background-clip: text;
-      background-clip: text;
+      -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
     .date-nav {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--surface-soft);
-      padding: 4px;
-      border-radius: 40px;
+      display: flex; align-items: center; gap: 2px;
+      background: var(--surface-soft); padding: 3px; border-radius: 40px;
     }
-
     .date-nav button {
-      background: transparent;
-      border: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.2s ease;
+      background: transparent; border: none; width: 34px; height: 34px;
+      border-radius: 30px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--text-secondary); cursor: pointer;
+      transition: all 0.2s;
     }
-
     .date-nav button:hover { background: var(--border); color: var(--text-primary); }
-
     .current-date-display {
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 0 6px;
-      white-space: nowrap;
+      font-weight: 600; font-size: 0.8rem; padding: 0 6px; white-space: nowrap;
     }
-
     .logout-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      padding: 6px 14px;
-      border-radius: 30px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.15s;
-      font-family: var(--font);
+      background: transparent; border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 30px;
+      font-size: 0.72rem; font-weight: 600; color: var(--text-secondary);
+      cursor: pointer; transition: all 0.15s; font-family: var(--font);
     }
-
     .logout-btn:hover { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-soft); }
 
     /* ---------- Tabs ---------- */
     .tab-bar {
-      display: flex;
-      gap: 4px;
-      background: var(--surface);
-      padding: 4px;
-      border-radius: 40px;
-      border: 1px solid var(--border);
-      margin: 16px 0;
-      overflow-x: auto;
-      flex-wrap: nowrap;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
+      display: flex; gap: 4px; background: var(--surface);
+      padding: 4px; border-radius: 40px; border: 1px solid var(--border);
+      margin: 16px 0; overflow-x: auto; flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
     }
-
     .tab-bar::-webkit-scrollbar { display: none; }
-
     .tab-btn {
-      flex: 1 0 auto;
-      background: transparent;
-      border: none;
-      padding: 10px 14px;
-      border-radius: 30px;
-      font-weight: 600;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
+      flex: 1 0 auto; background: transparent; border: none;
+      padding: 10px 14px; border-radius: 30px;
+      font-weight: 600; font-size: 0.78rem; color: var(--text-secondary);
+      cursor: pointer; transition: all 0.2s; white-space: nowrap;
       font-family: var(--font);
     }
-
     .tab-btn.active {
       background: linear-gradient(135deg, #6366f1, #8b5cf6);
       color: var(--text-inverse);
@@ -266,527 +177,411 @@
 
     /* ---------- Cards ---------- */
     .card {
-      background: var(--surface);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border);
-      transition: box-shadow 0.2s;
+      background: var(--surface); border-radius: var(--radius-md);
+      padding: 16px; box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border); transition: box-shadow 0.2s;
     }
-
     .card:hover { box-shadow: var(--shadow-md); }
+
+    /* ---------- Live Cards (Current/Upcoming) ---------- */
+    .live-card {
+      border-radius: var(--radius-md); padding: 16px;
+      margin-bottom: 12px; color: #fff;
+      box-shadow: var(--shadow-md);
+      position: relative; overflow: hidden;
+      animation: fadeIn 0.3s ease;
+    }
+    .live-card .live-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px; font-size: 0.68rem;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      font-weight: 700; opacity: 0.95;
+    }
+    .live-pill {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 2px 10px; border-radius: 20px; font-size: 0.62rem;
+    }
+    .live-activity {
+      font-size: 1.15rem; font-weight: 700;
+      display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+    }
+    .live-times { font-size: 0.78rem; opacity: 0.92; margin-bottom: 4px; }
+    .live-meta {
+      font-size: 0.75rem; opacity: 0.95; margin-top: 8px;
+      padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .live-card.neutral {
+      background: linear-gradient(135deg, #64748b, #475569);
+    }
+    .live-card .live-sub {
+      font-size: 0.72rem; opacity: 0.85; margin-top: 4px;
+    }
 
     /* ---------- Overview Grid ---------- */
     .overview-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 12px; margin-bottom: 20px;
     }
-
-    @media (min-width: 640px) { .overview-grid { grid-template-columns: repeat(4, 1fr); } }
-
     .stat-card {
-      background: var(--surface);
-      border-radius: var(--radius-sm);
-      padding: 14px 12px;
-      border: 1px solid var(--border);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
+      background: var(--surface); border-radius: var(--radius-sm);
+      padding: 14px 12px; border: 1px solid var(--border);
+      text-align: center; position: relative; overflow: hidden;
     }
-
     .stat-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
       background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
     }
-
     .stat-label {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-      font-weight: 600;
+      font-size: 0.65rem; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--text-secondary);
+      margin-bottom: 6px; font-weight: 600;
     }
-
     .stat-value { font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
 
     /* ---------- Timeline ---------- */
     .timeline-container {
-      background: var(--surface);
-      border-radius: var(--radius-md);
-      padding: 8px 0;
-      border: 1px solid var(--border);
-      overflow: hidden;
+      background: var(--surface); border-radius: var(--radius-md);
+      padding: 8px 0; border: 1px solid var(--border); overflow: hidden;
     }
-
     .timeline-scroll {
-      max-height: 550px;
-      overflow-y: auto;
-      padding: 8px 16px 16px 16px;
-      scrollbar-width: thin;
+      max-height: 600px; overflow-y: auto;
+      padding: 8px 16px 16px 16px; scrollbar-width: thin;
     }
-
     .timeline-item {
-      display: flex;
-      align-items: stretch;
-      margin-bottom: 10px;
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      transition: all 0.2s ease;
-      cursor: pointer;
-      animation: fadeIn 0.25s ease;
-      position: relative;
-      overflow: hidden;
-      color: #ffffff;
+      display: flex; align-items: stretch; margin-bottom: 10px;
+      border-radius: var(--radius-sm); padding: 12px 14px;
+      transition: all 0.2s; cursor: pointer;
+      animation: fadeIn 0.25s ease; position: relative;
+      overflow: hidden; color: #fff;
     }
-
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: inherit;
-      filter: brightness(0.95);
-      z-index: 0;
-    }
-
-    .timeline-item > * { position: relative; z-index: 1; }
-
     .timeline-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-
+    .timeline-item.free-time {
+      background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+      color: #475569; cursor: default;
+      border: 1px dashed #cbd5e1;
+    }
+    .timeline-item.free-time:hover { transform: none; box-shadow: none; }
     .timeline-time {
-      font-size: 0.72rem;
-      font-weight: 700;
-      min-width: 72px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      font-size: 0.72rem; font-weight: 700; min-width: 72px;
+      display: flex; flex-direction: column; justify-content: center;
       opacity: 0.95;
     }
-
     .timeline-content { flex: 1; padding-left: 12px; }
-
     .timeline-activity {
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 2px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-weight: 700; font-size: 0.95rem; margin-bottom: 2px;
+      display: flex; align-items: center; gap: 6px;
     }
-
     .timeline-details { font-size: 0.72rem; opacity: 0.92; margin-top: 2px; }
-
     .timeline-actions { display: flex; align-items: center; gap: 2px; }
-
     .icon-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      cursor: pointer;
-      color: #ffffff;
+      background: rgba(255, 255, 255, 0.22); border: none;
+      width: 32px; height: 32px; border-radius: 30px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; cursor: pointer; color: #fff;
       transition: background 0.15s;
     }
-
-    .icon-btn:hover { background: rgba(255, 255, 255, 0.35); }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.4); }
+    .timeline-item.free-time .icon-btn { display: none; }
 
     /* ---------- FAB ---------- */
     .fab {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      width: 60px;
-      height: 60px;
-      border-radius: 30px;
+      position: fixed; bottom: 24px; right: 24px;
+      width: 60px; height: 60px; border-radius: 30px;
       background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      color: white;
-      border: none;
+      color: white; border: none;
       box-shadow: 0 10px 30px rgba(99, 102, 241, 0.45);
-      font-size: 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      z-index: 40;
+      font-size: 2rem; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s; z-index: 40;
     }
-
     .fab:hover { transform: scale(1.08); box-shadow: 0 14px 36px rgba(99, 102, 241, 0.55); }
 
-    /* ---------- Modal ---------- */
+    /* ---------- Modals ---------- */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background: rgba(15, 23, 42, 0.4);
       backdrop-filter: blur(4px);
-      display: none;
-      justify-content: center;
-      align-items: flex-end;
+      display: none; justify-content: center; align-items: flex-end;
       z-index: 100;
     }
-
     .modal-backdrop.show { display: flex; }
-
     .modal-sheet {
-      background: var(--surface);
-      width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
-      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-      padding: 24px 20px 30px;
-      overflow-y: auto;
-      box-shadow: var(--shadow-lg);
-      animation: slideUp 0.25s ease;
+      background: var(--surface); width: 100%; max-width: 540px;
+      max-height: 92vh; border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      padding: 24px 20px 30px; overflow-y: auto;
+      box-shadow: var(--shadow-lg); animation: slideUp 0.25s ease;
     }
-
     @media (min-width: 640px) {
       .modal-backdrop { align-items: center; }
-      .modal-sheet { border-radius: var(--radius-lg); max-height: 85vh; padding: 28px; }
+      .modal-sheet { border-radius: var(--radius-lg); max-height: 88vh; padding: 28px; }
     }
-
     @keyframes slideUp {
       from { transform: translateY(40px); opacity: 0.5; }
       to { transform: translateY(0); opacity: 1; }
     }
-
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
     .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 20px;
     }
-
-    .modal-title { font-weight: 700; font-size: 1.25rem; }
-
+    .modal-title { font-weight: 700; font-size: 1.2rem; }
     .close-btn {
-      background: var(--surface-soft);
-      border: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 30px;
-      font-size: 1.2rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--surface-soft); border: none;
+      width: 36px; height: 36px; border-radius: 30px;
+      font-size: 1.1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
       color: var(--text-secondary);
     }
 
     /* ---------- Forms ---------- */
-    .form-group { margin-bottom: 16px; }
-
+    .form-group { margin-bottom: 14px; }
     .form-label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
+      display: block; font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.03em;
+      color: var(--text-secondary); margin-bottom: 6px;
     }
-
     .form-input, .form-select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 0.95rem;
-      font-family: var(--font);
+      width: 100%; padding: 12px 14px;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      font-size: 0.95rem; font-family: var(--font);
       background: var(--surface);
       transition: border 0.15s, box-shadow 0.15s;
       color: var(--text-primary);
     }
-
     .form-input:focus, .form-select:focus {
-      outline: none;
-      border-color: var(--primary);
+      outline: none; border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
     }
-
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
     .btn {
-      padding: 12px 18px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.9rem;
-      border: none;
-      cursor: pointer;
-      transition: all 0.15s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      padding: 12px 18px; border-radius: var(--radius-sm);
+      font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer;
+      transition: all 0.15s; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px;
       font-family: var(--font);
     }
-
     .btn-primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; }
     .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35); }
     .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
     .btn-secondary { background: var(--surface-soft); color: var(--text-primary); }
     .btn-secondary:hover { background: var(--border); }
     .btn-block { width: 100%; }
+    .btn-link {
+      background: transparent; border: none; color: var(--primary);
+      font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      padding: 6px 0; text-align: left; font-family: var(--font);
+    }
+    .btn-link:hover { text-decoration: underline; }
 
     /* ---------- Calendar ---------- */
     .calendar-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 12px;
     }
-
     .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-
     .calendar-day-name {
-      text-align: center;
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      padding: 6px 0;
+      text-align: center; font-size: 0.65rem; font-weight: 700;
+      text-transform: uppercase; color: var(--text-secondary); padding: 6px 0;
     }
-
     .calendar-cell {
-      aspect-ratio: 1 / 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--radius-sm);
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      background: var(--surface);
-      border: 1px solid transparent;
-      transition: all 0.15s;
+      aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 500;
+      cursor: pointer; background: var(--surface);
+      border: 1px solid transparent; transition: all 0.15s;
       position: relative;
     }
-
     .calendar-cell:hover { background: var(--surface-soft); }
-
     .calendar-cell.selected {
       background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      color: white;
-      font-weight: 700;
+      color: white; font-weight: 700;
     }
-
     .calendar-cell.has-schedule::after {
-      content: '';
-      position: absolute;
-      bottom: 4px;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #ec4899;
+      content: ''; position: absolute; bottom: 4px;
+      width: 4px; height: 4px; border-radius: 50%; background: #ec4899;
     }
-
     .calendar-cell.selected.has-schedule::after { background: white; }
-
     .calendar-cell.outside-month { color: #cbd5e1; pointer-events: none; }
 
     /* ---------- Checklist ---------- */
     .checklist-progress-wrap {
       background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(139, 92, 246, 0.08));
-      border-radius: var(--radius-md);
-      padding: 18px;
-      margin-bottom: 16px;
+      border-radius: var(--radius-md); padding: 18px; margin-bottom: 16px;
       border: 1px solid rgba(99, 102, 241, 0.15);
     }
-
     .checklist-progress-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 10px;
     }
-
     .checklist-progress-title { font-weight: 700; font-size: 0.95rem; }
     .checklist-progress-pct { font-weight: 700; font-size: 1.1rem; color: var(--primary); }
-
     .progress-bar {
-      height: 10px;
-      background: rgba(99, 102, 241, 0.15);
-      border-radius: 10px;
-      overflow: hidden;
+      height: 10px; background: rgba(99, 102, 241, 0.15);
+      border-radius: 10px; overflow: hidden;
     }
-
     .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
-      border-radius: 10px;
-      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      width: 0%;
+      height: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+      border-radius: 10px; transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1); width: 0%;
     }
-
-    .checklist-stats-mini {
-      display: flex;
-      gap: 16px;
-      margin-top: 12px;
-      font-size: 0.75rem;
-    }
-
+    .checklist-stats-mini { display: flex; gap: 16px; margin-top: 12px; font-size: 0.75rem; }
     .checklist-stat-mini { display: flex; align-items: center; gap: 4px; color: var(--text-secondary); }
     .checklist-stat-mini strong { color: var(--text-primary); font-weight: 700; }
-
     .checklist-list { display: flex; flex-direction: column; gap: 8px; }
-
     .checklist-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      background: var(--surface);
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      transition: all 0.2s;
-      animation: fadeIn 0.2s;
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px; background: var(--surface);
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      transition: all 0.2s; animation: fadeIn 0.2s;
     }
-
     .checklist-item:hover { box-shadow: var(--shadow-sm); }
-
-    .checklist-item.completed { background: linear-gradient(135deg, rgba(16, 185, 129, 0.06), rgba(99, 102, 241, 0.04)); border-color: rgba(16, 185, 129, 0.2); }
-
-    .checklist-checkbox {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 24px;
-      height: 24px;
-      border: 2px solid var(--border);
-      border-radius: 7px;
-      cursor: pointer;
-      flex-shrink: 0;
-      position: relative;
-      transition: all 0.15s;
-      background: var(--surface);
+    .checklist-item.completed {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.06), rgba(99, 102, 241, 0.04));
+      border-color: rgba(16, 185, 129, 0.2);
     }
-
+    .checklist-checkbox {
+      appearance: none; -webkit-appearance: none;
+      width: 24px; height: 24px; border: 2px solid var(--border);
+      border-radius: 7px; cursor: pointer; flex-shrink: 0;
+      position: relative; transition: all 0.15s; background: var(--surface);
+    }
     .checklist-checkbox:hover { border-color: var(--primary); }
-
     .checklist-checkbox:checked {
       background: linear-gradient(135deg, #6366f1, #8b5cf6);
       border-color: transparent;
     }
-
     .checklist-checkbox:checked::after {
-      content: '✓';
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 0.85rem;
-      font-weight: 700;
+      content: '✓'; position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 0.85rem; font-weight: 700;
     }
-
     .checklist-task {
-      flex: 1;
-      font-size: 0.9rem;
-      font-weight: 500;
-      word-break: break-word;
-      transition: all 0.2s;
+      flex: 1; font-size: 0.9rem; font-weight: 500;
+      word-break: break-word; transition: all 0.2s;
     }
-
-    .checklist-item.completed .checklist-task { text-decoration: line-through; color: var(--text-secondary); opacity: 0.75; }
-
+    .checklist-item.completed .checklist-task {
+      text-decoration: line-through; color: var(--text-secondary); opacity: 0.75;
+    }
     .checklist-actions { display: flex; gap: 2px; }
-
     .checklist-icon-btn {
-      background: transparent;
-      border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 30px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: transparent; border: none;
+      width: 30px; height: 30px; border-radius: 30px;
+      cursor: pointer; font-size: 0.85rem; color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: center;
       transition: background 0.15s;
     }
-
     .checklist-icon-btn:hover { background: var(--surface-soft); }
     .checklist-icon-btn.danger:hover { background: var(--danger-soft); color: var(--danger); }
-
-    .checklist-add-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
+    .checklist-add-row { display: flex; gap: 8px; margin-top: 12px; }
     .checklist-add-input {
-      flex: 1;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem;
-      font-family: var(--font);
-      background: var(--surface);
+      flex: 1; padding: 12px 14px; border: 1px solid var(--border);
+      border-radius: var(--radius-sm); font-size: 0.9rem;
+      font-family: var(--font); background: var(--surface);
       transition: border 0.15s;
     }
-
-    .checklist-add-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15); }
-
+    .checklist-add-input:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
     .checklist-add-btn {
       background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      color: white;
-      border: none;
-      padding: 0 20px;
-      border-radius: var(--radius-sm);
-      font-weight: 700;
-      font-size: 1.2rem;
-      cursor: pointer;
-      transition: all 0.15s;
+      color: white; border: none; padding: 0 20px;
+      border-radius: var(--radius-sm); font-weight: 700;
+      font-size: 1.2rem; cursor: pointer; transition: all 0.15s;
     }
-
     .checklist-add-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35); }
+
+    /* ---------- Notes ---------- */
+    .notes-section {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.06), rgba(236, 72, 153, 0.06));
+      border-radius: var(--radius-md); padding: 16px;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+    .notes-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px;
+    }
+    .notes-header h3 { font-size: 1rem; font-weight: 700; }
+    .notes-status { font-size: 0.7rem; font-weight: 600; }
+    .notes-status.saving { color: var(--warning); }
+    .notes-status.saved { color: var(--success); }
+    .notes-status.error { color: var(--danger); }
+    .notes-status.muted { color: var(--text-secondary); }
+    .notes-textarea {
+      width: 100%; min-height: 120px; padding: 12px 14px;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      font-family: var(--font); font-size: 0.9rem;
+      resize: vertical; line-height: 1.55;
+    }
+    .notes-textarea:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+    .notes-footer { display: flex; justify-content: flex-end; margin-top: 10px; }
+
+    /* ---------- Important Timings ---------- */
+    .timing-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      margin-bottom: 10px; border-left: 4px solid var(--primary);
+      transition: all 0.2s; animation: fadeIn 0.2s;
+    }
+    .timing-item:hover { box-shadow: var(--shadow-sm); }
+    .timing-item.upcoming-today {
+      border-left-color: var(--warning);
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    }
+    .timing-item.future {
+      border-left-color: var(--primary);
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    }
+    .timing-item.past { opacity: 0.6; }
+    .timing-time-block {
+      min-width: 72px; font-size: 0.78rem; font-weight: 700;
+      color: var(--text-primary); text-align: center;
+    }
+    .timing-date-badge {
+      font-size: 0.62rem; color: var(--text-secondary);
+      margin-top: 2px; font-weight: 600;
+    }
+    .timing-content { flex: 1; }
+    .timing-title { font-weight: 600; font-size: 0.92rem; margin-bottom: 2px; }
+    .timing-notes-text { font-size: 0.75rem; color: var(--text-secondary); }
+    .timing-actions { display: flex; gap: 2px; }
+
+    /* ---------- Activity Library ---------- */
+    .activity-lib-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      margin-bottom: 6px; transition: all 0.15s;
+    }
+    .activity-lib-item:hover { box-shadow: var(--shadow-sm); }
+    .activity-lib-swatch {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.05rem; flex-shrink: 0; color: white;
+    }
+    .activity-lib-name { flex: 1; font-weight: 600; font-size: 0.88rem; }
 
     /* ---------- Toast ---------- */
     .toast-container {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 200;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: 90%;
-      max-width: 360px;
+      position: fixed; bottom: 20px; left: 50%;
+      transform: translateX(-50%); z-index: 300;
+      display: flex; flex-direction: column; gap: 8px;
+      width: 90%; max-width: 360px;
     }
-
     .toast {
-      background: var(--text-primary);
-      color: white;
-      padding: 12px 16px;
-      border-radius: 40px;
-      font-size: 0.85rem;
-      font-weight: 500;
+      background: var(--text-primary); color: white;
+      padding: 12px 16px; border-radius: 40px;
+      font-size: 0.85rem; font-weight: 500;
       box-shadow: var(--shadow-lg);
       animation: toastIn 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      display: flex; align-items: center; gap: 8px;
     }
-
     .toast.success { background: var(--success); }
     .toast.error { background: var(--danger); }
-
     @keyframes toastIn {
       from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
@@ -796,33 +591,14 @@
     .empty-state { text-align: center; padding: 40px 20px; color: var(--text-secondary); }
     .empty-state .icon { font-size: 2.5rem; margin-bottom: 10px; opacity: 0.5; }
 
-    /* ---------- Loading ---------- */
+    /* ---------- Loading spinner ---------- */
     .spinner {
-      width: 18px;
-      height: 18px;
+      width: 18px; height: 18px;
       border: 2px solid rgba(255, 255, 255, 0.4);
-      border-top-color: #ffffff;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      display: inline-block;
+      border-top-color: #ffffff; border-radius: 50%;
+      animation: spin 0.7s linear infinite; display: inline-block;
     }
-
-    .spinner-dark {
-      border: 2px solid var(--border);
-      border-top-color: var(--primary);
-    }
-
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    .loading-overlay {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 30px;
-      color: var(--text-secondary);
-    }
-
     .activity-icon { font-size: 1.1rem; line-height: 1; }
 
     ::-webkit-scrollbar { width: 4px; }
@@ -836,9 +612,7 @@
   <div class="login-card">
     <div class="login-logo">Daily <span>Schedule</span></div>
     <div class="login-sub">Sign in to manage your timetable</div>
-
     <div class="login-error" id="loginError"></div>
-
     <form id="loginForm">
       <div class="form-group">
         <label class="form-label">Email Address</label>
@@ -858,7 +632,6 @@
 
 <!-- ================= APP SHELL ================= -->
 <div id="appShell">
-
   <header class="app-header">
     <div class="container header-inner">
       <div class="logo">Daily Schedule</div>
@@ -873,12 +646,13 @@
     </div>
   </header>
 
-  <main class="container" style="padding-bottom: 90px;">
-
+  <main class="container" style="padding-bottom: 100px;">
     <div class="tab-bar" role="tablist">
       <button class="tab-btn active" data-tab="dashboard" role="tab">Dashboard</button>
-      <button class="tab-btn" data-tab="checklist" role="tab">Checklist</button>
+      <button class="tab-btn" data-tab="checklist" role="tab">Checklist & Notes</button>
+      <button class="tab-btn" data-tab="timings" role="tab">Timings</button>
       <button class="tab-btn" data-tab="calendar" role="tab">Calendar</button>
+      <button class="tab-btn" data-tab="activities" role="tab">Activities</button>
     </div>
 
     <!-- ===== DASHBOARD TAB ===== -->
@@ -892,27 +666,37 @@
         <button class="btn btn-secondary" id="todayBtn" style="padding: 8px 18px;">Today</button>
       </div>
 
-      <div class="overview-grid" id="overviewGrid">
-        <div class="stat-card">
-          <div class="stat-label">Activities</div>
-          <div class="stat-value" id="statActivities">0</div>
+      <!-- Current Activity -->
+      <div class="live-card neutral" id="currentCard">
+        <div class="live-header">
+          <span class="live-pill">● NOW</span>
+          <span id="currentClock">—</span>
         </div>
+        <div id="currentContent"></div>
+      </div>
+
+      <!-- Upcoming Activity -->
+      <div class="live-card neutral" id="upcomingCard">
+        <div class="live-header">
+          <span class="live-pill">▸ NEXT</span>
+        </div>
+        <div id="upcomingContent"></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="overview-grid">
         <div class="stat-card">
-          <div class="stat-label">Scheduled</div>
+          <div class="stat-label">Scheduled Hours</div>
           <div class="stat-value" id="statHours">0h</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Free</div>
+          <div class="stat-label">Free Time</div>
           <div class="stat-value" id="statFree">24h</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">First / Last</div>
-          <div class="stat-value text-sm" id="statFirstLast" style="font-size: 0.75rem; line-height: 1.3;">—</div>
         </div>
       </div>
 
       <div class="flex justify-between items-center mb-2 mt-4">
-        <h2 style="font-size: 1.1rem; font-weight: 600;">Today's Schedule</h2>
+        <h2 style="font-size: 1.1rem; font-weight: 600;">Daily Timeline</h2>
         <button class="btn btn-primary" id="addActivityBtn" style="padding: 8px 16px; font-size: 0.8rem;">+ Add</button>
       </div>
 
@@ -921,7 +705,7 @@
       </div>
     </div>
 
-    <!-- ===== CHECKLIST TAB ===== -->
+    <!-- ===== CHECKLIST & NOTES TAB ===== -->
     <div id="checklistTab" class="hidden">
       <div class="flex justify-between items-center mb-2">
         <div>
@@ -930,7 +714,7 @@
         </div>
       </div>
 
-      <div class="checklist-progress-wrap" id="checklistProgressWrap">
+      <div class="checklist-progress-wrap">
         <div class="checklist-progress-head">
           <div class="checklist-progress-title">Progress</div>
           <div class="checklist-progress-pct" id="checklistPct">0%</div>
@@ -946,11 +730,31 @@
       </div>
 
       <div class="checklist-list" id="checklistList"></div>
-
       <div class="checklist-add-row">
         <input type="text" class="checklist-add-input" id="checklistNewTask" placeholder="Add a new task…" maxlength="200">
         <button class="checklist-add-btn" id="checklistAddBtn" aria-label="Add task">+</button>
       </div>
+
+      <!-- Notes -->
+      <div class="notes-section mt-4">
+        <div class="notes-header">
+          <h3>📝 Daily Notes</h3>
+          <span class="notes-status" id="notesStatus"></span>
+        </div>
+        <textarea class="notes-textarea" id="notesTextarea" placeholder="Write reminders, observations, or important notes for this day…"></textarea>
+        <div class="notes-footer">
+          <button class="btn btn-primary" id="saveNotesBtn" style="padding: 8px 18px; font-size: 0.8rem;">Save Notes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== IMPORTANT TIMINGS TAB ===== -->
+    <div id="timingsTab" class="hidden">
+      <div class="flex justify-between items-center mb-2">
+        <h2 style="font-size: 1.2rem; font-weight: 700;">⏰ Important Timings</h2>
+        <button class="btn btn-primary" id="addTimingBtn" style="padding: 8px 16px; font-size: 0.8rem;">+ Add</button>
+      </div>
+      <div id="timingsList"></div>
     </div>
 
     <!-- ===== CALENDAR TAB ===== -->
@@ -966,15 +770,26 @@
       <p class="text-xs text-secondary mt-2" style="text-align: center;">Dots indicate scheduled days · Tap to open</p>
     </div>
 
+    <!-- ===== ACTIVITIES TAB ===== -->
+    <div id="activitiesTab" class="hidden">
+      <div class="flex justify-between items-center mb-2">
+        <h2 style="font-size: 1.2rem; font-weight: 700;">🎨 Activity Library</h2>
+        <button class="btn btn-primary" id="addCustomActivityBtn" style="padding: 8px 16px; font-size: 0.8rem;">+ New</button>
+      </div>
+      <h3 style="font-size: 0.95rem; font-weight: 700; margin: 12px 0 8px;" class="text-secondary">Custom Activities</h3>
+      <div id="customActivitiesList"></div>
+      <h3 style="font-size: 0.95rem; font-weight: 700; margin: 20px 0 8px;" class="text-secondary">Predefined Activities</h3>
+      <div id="predefinedActivitiesList"></div>
+    </div>
+
   </main>
 
   <button class="fab" id="fabAddBtn" aria-label="Add activity">+</button>
-
 </div>
 
 <!-- ================= ACTIVITY MODAL ================= -->
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal-sheet" id="modalSheet">
+<div class="modal-backdrop" id="modalBackdrop" style="z-index:100;">
+  <div class="modal-sheet">
     <div class="modal-header">
       <div class="modal-title" id="modalTitle">Add Activity</div>
       <button class="close-btn" id="closeModalBtn">✕</button>
@@ -994,6 +809,7 @@
       <div class="form-group">
         <label class="form-label">Activity</label>
         <select class="form-select" id="activitySelect" required></select>
+        <button type="button" id="quickAddActivityBtn" class="btn-link">➕ Add New Activity</button>
       </div>
 
       <div id="customEventGroup" class="form-group hidden">
@@ -1024,6 +840,72 @@
   </div>
 </div>
 
+<!-- ================= CUSTOM ACTIVITY MODAL ================= -->
+<div class="modal-backdrop" id="customActivityModal" style="z-index:150;">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-title" id="customActivityModalTitle">New Custom Activity</div>
+      <button class="close-btn" id="closeCustomActivityBtn">✕</button>
+    </div>
+    <form id="customActivityForm">
+      <input type="hidden" id="editCustomActivityId">
+      <div class="form-group">
+        <label class="form-label">Activity Name</label>
+        <input type="text" class="form-input" id="customActivityName" placeholder="e.g. Meditation" required maxlength="40">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Colour</label>
+          <input type="color" class="form-input" id="customActivityColor" value="#3b82f6" style="padding:4px;height:48px;cursor:pointer;">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Icon (emoji)</label>
+          <input type="text" class="form-input" id="customActivityIcon" value="📌" maxlength="4" style="text-align:center;font-size:1.2rem;">
+        </div>
+      </div>
+      <div class="flex gap-2 mt-4">
+        <button type="button" class="btn btn-secondary btn-block" id="cancelCustomActivityBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-block" id="saveCustomActivityBtn">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= TIMING MODAL ================= -->
+<div class="modal-backdrop" id="timingModal" style="z-index:150;">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-title" id="timingModalTitle">Add Important Timing</div>
+      <button class="close-btn" id="closeTimingBtn">✕</button>
+    </div>
+    <form id="timingForm">
+      <input type="hidden" id="editTimingId">
+      <div class="form-group">
+        <label class="form-label">Title / Event Name</label>
+        <input type="text" class="form-input" id="timingTitle" placeholder="e.g. Washing Machine" required maxlength="100">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Time</label>
+          <input type="time" class="form-input" id="timingTime" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date (optional)</label>
+          <input type="date" class="form-input" id="timingDate" min="2026-12-01" max="2027-11-30">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes (optional)</label>
+        <textarea class="form-input" id="timingNotes" rows="2" maxlength="300" style="resize:vertical;"></textarea>
+      </div>
+      <div class="flex gap-4 mt-4">
+        <button type="button" class="btn btn-secondary btn-block" id="cancelTimingBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-block" id="saveTimingBtn">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div class="toast-container" id="toastContainer"></div>
 
@@ -1049,116 +931,107 @@
   const analytics = getAnalytics(app);
   const db = getDatabase(app);
   const auth = getAuth(app);
-
-  // Persist session across reloads
   setPersistence(auth, browserLocalPersistence).catch(err => console.warn('Persistence error', err));
 
   // ---------- Constants ----------
   const ACADEMIC_START = '2026-12-01';
   const ACADEMIC_END = '2027-11-30';
-  const ACTIVITIES = [
-    "Sleep", "Morning PT", "Breakfast", "Lunch", "Evening Tea", "Dinner",
-    "Study", "Me Time", "Brushing", "Shaving", "Toilet", "Bathing", "Washing",
-    "Ironing", "Sports", "Gym", "Exercise", "Check Time Table", "Classes",
-    "Workshops", "New Event"
-  ];
-  const ACTIVITY_ICONS = {
-    "Sleep": "😴", "Morning PT": "🏃", "Breakfast": "🍳", "Lunch": "🥗",
-    "Evening Tea": "☕", "Dinner": "🍽️", "Study": "📚", "Me Time": "🧘",
-    "Brushing": "🪥", "Shaving": "🪒", "Toilet": "🚽", "Bathing": "🚿",
-    "Washing": "🧺", "Ironing": "👔", "Sports": "⚽", "Gym": "🏋️",
-    "Exercise": "💪", "Check Time Table": "📋", "Classes": "🎓",
-    "Workshops": "🔧", "New Event": "✨"
-  };
 
-  // Colour identity per activity (gradient pairs + solid accent)
-  const ACTIVITY_COLORS = {
-    "Sleep":             { g: "linear-gradient(135deg, #4338ca, #312e81)", c: "#312e81" }, // Indigo / Dark Blue
-    "Morning PT":        { g: "linear-gradient(135deg, #f97316, #ea580c)", c: "#ea580c" }, // Orange
-    "Breakfast":         { g: "linear-gradient(135deg, #fbbf24, #f59e0b)", c: "#d97706" }, // Amber
-    "Lunch":             { g: "linear-gradient(135deg, #22c55e, #16a34a)", c: "#15803d" }, // Green
-    "Evening Tea":       { g: "linear-gradient(135deg, #d97706, #92400e)", c: "#92400e" }, // Brown / Orange
-    "Dinner":            { g: "linear-gradient(135deg, #14b8a6, #0d9488)", c: "#0f766e" }, // Teal
-    "Study":             { g: "linear-gradient(135deg, #a855f7, #7e22ce)", c: "#6b21a8" }, // Purple
-    "Me Time":           { g: "linear-gradient(135deg, #ec4899, #db2777)", c: "#be185d" }, // Pink
-    "Brushing":          { g: "linear-gradient(135deg, #06b6d4, #0891b2)", c: "#0e7490" }, // Cyan
-    "Shaving":           { g: "linear-gradient(135deg, #64748b, #475569)", c: "#334155" }, // Slate Blue
-    "Toilet":            { g: "linear-gradient(135deg, #94a3b8, #64748b)", c: "#475569" }, // Grey
-    "Bathing":           { g: "linear-gradient(135deg, #0ea5e9, #0284c7)", c: "#0369a1" }, // Sky Blue
-    "Washing":           { g: "linear-gradient(135deg, #60a5fa, #3b82f6)", c: "#2563eb" }, // Light Blue
-    "Ironing":           { g: "linear-gradient(135deg, #64748b, #334155)", c: "#1e293b" }, // Steel Blue
-    "Sports":            { g: "linear-gradient(135deg, #ef4444, #dc2626)", c: "#b91c1c" }, // Red
-    "Gym":               { g: "linear-gradient(135deg, #f97316, #c2410c)", c: "#9a3412" }, // Deep Orange
-    "Exercise":          { g: "linear-gradient(135deg, #84cc16, #65a30d)", c: "#4d7c0f" }, // Lime Green
-    "Check Time Table":  { g: "linear-gradient(135deg, #6366f1, #4338ca)", c: "#3730a3" }, // Indigo
-    "Classes":           { g: "linear-gradient(135deg, #8b5cf6, #6d28d9)", c: "#5b21b6" }, // Violet
-    "Workshops":         { g: "linear-gradient(135deg, #2dd4bf, #0d9488)", c: "#0f766e" }, // Turquoise
-    "New Event":         { g: "linear-gradient(135deg, #d946ef, #a21caf)", c: "#86198f" }  // Magenta
+  // Predefined activity library: icon + base colour (gradient derived automatically)
+  const PREDEFINED_ACTIVITIES = {
+    "Sleep":            { icon: "😴", color: "#4338ca" },
+    "Morning PT":       { icon: "🏃", color: "#ea580c" },
+    "Breakfast":        { icon: "🍳", color: "#d97706" },
+    "Lunch":            { icon: "🥗", color: "#15803d" },
+    "Evening Tea":      { icon: "☕", color: "#92400e" },
+    "Dinner":           { icon: "🍽️", color: "#0f766e" },
+    "Study":            { icon: "📚", color: "#6b21a8" },
+    "Me Time":          { icon: "🧘", color: "#be185d" },
+    "Brushing":         { icon: "🪥", color: "#0e7490" },
+    "Shaving":          { icon: "🪒", color: "#334155" },
+    "Toilet":           { icon: "🚽", color: "#475569" },
+    "Bathing":          { icon: "🚿", color: "#0369a1" },
+    "Washing":          { icon: "🧺", color: "#2563eb" },
+    "Ironing":          { icon: "👔", color: "#1e293b" },
+    "Sports":           { icon: "⚽", color: "#b91c1c" },
+    "Gym":              { icon: "🏋️", color: "#9a3412" },
+    "Exercise":         { icon: "💪", color: "#4d7c0f" },
+    "Check Time Table": { icon: "📋", color: "#3730a3" },
+    "Classes":          { icon: "🎓", color: "#5b21b6" },
+    "Workshops":        { icon: "🔧", color: "#0f766e" },
+    "New Event":        { icon: "✨", color: "#86198f" },
+    "Parade":           { icon: "🎖️", color: "#9f1239" },
+    "Yoga":             { icon: "🧘‍♂️", color: "#65a30d" },
+    "City Leave":       { icon: "🚶", color: "#1e40af" },
+    "Holiday":          { icon: "🏖️", color: "#047857" },
+    "Dressing Up":      { icon: "👗", color: "#be123c" },
+    "Extra Activity":   { icon: "⭐", color: "#9333ea" },
+    "Arrangement":      { icon: "📋", color: "#b45309" }
   };
 
   // ---------- State ----------
   let selectedDate = new Date();
   let currentMonth = new Date();
-  let schedules = {};
-  let checklists = {};
+  let schedules = {};        // { date: { id: entry } }
+  let checklists = {};       // { date: { id: task } }
+  let notesData = {};        // { date: string }
+  let customActivities = {}; // { id: { name, color, icon } }
+  let importantTimings = {}; // { id: { title, time, date, notes } }
   let currentUid = null;
-  let scheduleUnsub = null;
-  let checklistUnsub = null;
-  let rootUnsub = null;
-  let checklistRootUnsub = null;
-  let loading = false;
+
+  // Unsubscribes
+  let scheduleRootUnsub, checklistRootUnsub, notesRootUnsub, customRootUnsub, timingsRootUnsub;
+
+  // Modal context
+  let customActivityModalContext = null;
+  let notesSaveTimer = null;
+  let currentNotesValue = '';
 
   // ---------- DOM ----------
-  const loginScreen = document.getElementById('loginScreen');
-  const appShell = document.getElementById('appShell');
-  const loginForm = document.getElementById('loginForm');
-  const loginEmail = document.getElementById('loginEmail');
-  const loginPassword = document.getElementById('loginPassword');
-  const loginError = document.getElementById('loginError');
-  const loginBtn = document.getElementById('loginBtn');
-  const loginBtnText = document.getElementById('loginBtnText');
-  const loginSpinner = document.getElementById('loginSpinner');
-  const logoutBtn = document.getElementById('logoutBtn');
+  const $ = (id) => document.getElementById(id);
+  const loginScreen = $('loginScreen'), appShell = $('appShell');
+  const loginForm = $('loginForm'), loginEmail = $('loginEmail'), loginPassword = $('loginPassword');
+  const loginError = $('loginError'), loginBtn = $('loginBtn'), loginBtnText = $('loginBtnText'), loginSpinner = $('loginSpinner');
+  const logoutBtn = $('logoutBtn');
 
-  const headerDateDisplay = document.getElementById('headerDateDisplay');
-  const selectedDateLabel = document.getElementById('selectedDateLabel');
-  const dayOfWeekLabel = document.getElementById('dayOfWeekLabel');
-  const timelineScroll = document.getElementById('timelineScroll');
-  const statActivities = document.getElementById('statActivities');
-  const statHours = document.getElementById('statHours');
-  const statFree = document.getElementById('statFree');
-  const statFirstLast = document.getElementById('statFirstLast');
+  const headerDateDisplay = $('headerDateDisplay');
+  const selectedDateLabel = $('selectedDateLabel');
+  const dayOfWeekLabel = $('dayOfWeekLabel');
+  const timelineScroll = $('timelineScroll');
+  const statHours = $('statHours'), statFree = $('statFree');
 
-  const modalBackdrop = document.getElementById('modalBackdrop');
-  const modalTitle = document.getElementById('modalTitle');
-  const activityForm = document.getElementById('activityForm');
-  const editEntryId = document.getElementById('editEntryId');
-  const startTimeInput = document.getElementById('startTimeInput');
-  const endTimeInput = document.getElementById('endTimeInput');
-  const activitySelect = document.getElementById('activitySelect');
-  const customEventGroup = document.getElementById('customEventGroup');
-  const customEventInput = document.getElementById('customEventInput');
-  const classWorkshopGroup = document.getElementById('classWorkshopGroup');
-  const subjectInput = document.getElementById('subjectInput');
-  const facultyInput = document.getElementById('facultyInput');
-  const competencyInput = document.getElementById('competencyInput');
-  const toastContainer = document.getElementById('toastContainer');
-  const calendarGrid = document.getElementById('calendarGrid');
-  const calendarMonthLabel = document.getElementById('calendarMonthLabel');
-  const dashboardTab = document.getElementById('dashboardTab');
-  const checklistTab = document.getElementById('checklistTab');
-  const calendarTab = document.getElementById('calendarTab');
+  const currentCard = $('currentCard'), currentContent = $('currentContent'), currentClock = $('currentClock');
+  const upcomingCard = $('upcomingCard'), upcomingContent = $('upcomingContent');
+
+  const modalBackdrop = $('modalBackdrop'), modalTitle = $('modalTitle');
+  const activityForm = $('activityForm'), editEntryId = $('editEntryId');
+  const startTimeInput = $('startTimeInput'), endTimeInput = $('endTimeInput');
+  const activitySelect = $('activitySelect');
+  const customEventGroup = $('customEventGroup'), customEventInput = $('customEventInput');
+  const classWorkshopGroup = $('classWorkshopGroup');
+  const subjectInput = $('subjectInput'), facultyInput = $('facultyInput'), competencyInput = $('competencyInput');
+
+  const toastContainer = $('toastContainer');
+  const calendarGrid = $('calendarGrid'), calendarMonthLabel = $('calendarMonthLabel');
+  const dashboardTab = $('dashboardTab'), checklistTab = $('checklistTab');
+  const timingsTab = $('timingsTab'), calendarTab = $('calendarTab'), activitiesTab = $('activitiesTab');
   const tabBtns = document.querySelectorAll('.tab-btn');
 
-  const checklistDateLabel = document.getElementById('checklistDateLabel');
-  const checklistList = document.getElementById('checklistList');
-  const checklistPct = document.getElementById('checklistPct');
-  const checklistProgressFill = document.getElementById('checklistProgressFill');
-  const checklistTotal = document.getElementById('checklistTotal');
-  const checklistCompleted = document.getElementById('checklistCompleted');
-  const checklistPending = document.getElementById('checklistPending');
-  const checklistNewTask = document.getElementById('checklistNewTask');
-  const checklistAddBtn = document.getElementById('checklistAddBtn');
+  // Checklist
+  const checklistDateLabel = $('checklistDateLabel'), checklistList = $('checklistList');
+  const checklistPct = $('checklistPct'), checklistProgressFill = $('checklistProgressFill');
+  const checklistTotal = $('checklistTotal'), checklistCompleted = $('checklistCompleted'), checklistPending = $('checklistPending');
+  const checklistNewTask = $('checklistNewTask'), checklistAddBtn = $('checklistAddBtn');
+
+  // Notes
+  const notesTextarea = $('notesTextarea'), notesStatus = $('notesStatus'), saveNotesBtn = $('saveNotesBtn');
+
+  // Timings
+  const timingsList = $('timingsList'), addTimingBtn = $('addTimingBtn');
+
+  // Activities
+  const customActivitiesList = $('customActivitiesList'), predefinedActivitiesList = $('predefinedActivitiesList');
+  const addCustomActivityBtn = $('addCustomActivityBtn');
 
   // ---------- Helpers ----------
   const formatDateKey = (date) => {
@@ -1167,19 +1040,12 @@
     const d = String(date.getDate()).padStart(2, '0');
     return `${y}-${m}-${d}`;
   };
-
-  const parseDateKey = (key) => {
-    const [y, m, d] = key.split('-').map(Number);
-    return new Date(y, m - 1, d);
-  };
-
+  const parseDateKey = (key) => { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d); };
   const isWithinAcademic = (date) => {
-    const key = formatDateKey(date);
-    return key >= ACADEMIC_START && key <= ACADEMIC_END;
+    const k = formatDateKey(date);
+    return k >= ACADEMIC_START && k <= ACADEMIC_END;
   };
-
   const getDayName = (date) => date.toLocaleDateString('en-US', { weekday: 'long' });
-
   const formatTime12 = (t) => {
     if (!t) return '';
     const [h, m] = t.split(':').map(Number);
@@ -1187,50 +1053,70 @@
     const hour = h % 12 || 12;
     return `${hour}:${String(m).padStart(2, '0')} ${ampm}`;
   };
-
   const timeToMinutes = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const minutesToTime = (m) => {
+    m = Math.max(0, Math.min(1439, m));
+    const h = Math.floor(m / 60), mm = m % 60;
+    return `${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+  };
   const minutesToDuration = (mins) => {
     const h = Math.floor(mins / 60);
     const m = mins % 60;
+    if (h === 0) return `${m}m`;
     return `${h}h${m > 0 ? ' ' + m + 'm' : ''}`.trim();
   };
+  const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const escapeAttr = escapeHtml;
+
+  const darken = (hex, amount = 0.22) => {
+    let h = hex.replace('#', '');
+    if (h.length === 3) h = h.split('').map(c => c + c).join('');
+    const n = parseInt(h, 16);
+    const r = Math.round(((n >> 16) & 0xff) * (1 - amount));
+    const g = Math.round(((n >> 8) & 0xff) * (1 - amount));
+    const b = Math.round((n & 0xff) * (1 - amount));
+    return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
+  };
+
+  // Returns { icon, gradient } for any activity name (custom → predefined → fallback)
+  function getActivityStyle(name) {
+    // Custom first (custom name takes precedence so edits appear)
+    const custom = Object.values(customActivities).find(a => a.name === name);
+    if (custom) {
+      return {
+        icon: custom.icon || '📌',
+        gradient: `linear-gradient(135deg, ${custom.color}, ${darken(custom.color)})`
+      };
+    }
+    const pre = PREDEFINED_ACTIVITIES[name];
+    if (pre) {
+      return {
+        icon: pre.icon,
+        gradient: `linear-gradient(135deg, ${pre.color}, ${darken(pre.color)})`
+      };
+    }
+    return { icon: '📌', gradient: 'linear-gradient(135deg, #64748b, #475569)' };
+  }
 
   const showToast = (msg, type = 'info') => {
-    const toast = document.createElement('div');
-    toast.className = `toast ${type}`;
-    toast.textContent = msg;
-    toastContainer.appendChild(toast);
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.textContent = msg;
+    toastContainer.appendChild(t);
     setTimeout(() => {
-      toast.style.opacity = '0';
-      toast.style.transition = 'opacity 0.2s';
-      setTimeout(() => toast.remove(), 200);
+      t.style.opacity = '0';
+      t.style.transition = 'opacity 0.2s';
+      setTimeout(() => t.remove(), 200);
     }, 2800);
-  };
-
-  const setLoading = (show) => {
-    loading = show;
-    const saveBtn = document.getElementById('saveActivityBtn');
-    saveBtn.disabled = show;
-    saveBtn.textContent = show ? 'Saving…' : 'Save';
-  };
-
-  const getActivityStyle = (activity) => {
-    const c = ACTIVITY_COLORS[activity] || ACTIVITY_COLORS['New Event'];
-    return { background: c.g, color: '#ffffff' };
   };
 
   // ---------- Auth ----------
   function showLogin() {
     loginScreen.style.display = 'flex';
     appShell.classList.remove('visible');
-    if (scheduleUnsub) { scheduleUnsub(); scheduleUnsub = null; }
-    if (checklistUnsub) { checklistUnsub(); checklistUnsub = null; }
-    if (rootUnsub) { rootUnsub(); rootUnsub = null; }
-    if (checklistRootUnsub) { checklistRootUnsub(); checklistRootUnsub = null; }
-    schedules = {};
-    checklists = {};
+    [scheduleRootUnsub, checklistRootUnsub, notesRootUnsub, customRootUnsub, timingsRootUnsub].forEach(fn => { if (fn) fn(); });
+    schedules = {}; checklists = {}; notesData = {}; customActivities = {}; importantTimings = {};
   }
-
   function showApp() {
     loginScreen.style.display = 'none';
     appShell.classList.add('visible');
@@ -1241,31 +1127,24 @@
     loginError.classList.remove('show');
     const email = loginEmail.value.trim();
     const password = loginPassword.value;
-
     if (!email || !password) {
       loginError.textContent = 'Please enter both email and password.';
-      loginError.classList.add('show');
-      return;
+      loginError.classList.add('show'); return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       loginError.textContent = 'Please enter a valid email address.';
-      loginError.classList.add('show');
-      return;
+      loginError.classList.add('show'); return;
     }
-
     loginBtn.disabled = true;
     loginBtnText.textContent = 'Signing in…';
     loginSpinner.classList.remove('hidden');
-
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      loginError.classList.remove('show');
-      loginEmail.value = '';
-      loginPassword.value = '';
+      loginEmail.value = ''; loginPassword.value = '';
     } catch (err) {
       let msg = 'Login failed. Please check your credentials.';
       if (err.code === 'auth/invalid-email') msg = 'Invalid email address.';
-      else if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') msg = 'Incorrect email or password.';
+      else if (['auth/user-not-found','auth/wrong-password','auth/invalid-credential'].includes(err.code)) msg = 'Incorrect email or password.';
       else if (err.code === 'auth/too-many-requests') msg = 'Too many attempts. Try again later.';
       else if (err.code === 'auth/network-request-failed') msg = 'Network error. Check your connection.';
       loginError.textContent = msg;
@@ -1278,8 +1157,7 @@
   });
 
   logoutBtn.addEventListener('click', async () => {
-    try { await signOut(auth); }
-    catch (e) { showToast('Logout failed: ' + e.message, 'error'); }
+    try { await signOut(auth); } catch (e) { showToast('Logout failed: ' + e.message, 'error'); }
   });
 
   onAuthStateChanged(auth, (user) => {
@@ -1295,48 +1173,63 @@
 
   // ---------- App init ----------
   function initApp() {
-    populateActivities();
+    rebuildActivityDropdown();
     const today = new Date();
     setSelectedDate(isWithinAcademic(today) ? today : parseDateKey(ACADEMIC_START));
     currentMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
-    renderCalendar();
     attachRootListeners();
+    renderCalendar();
+    renderPredefinedActivitiesList();
   }
 
   function attachRootListeners() {
-    if (rootUnsub) rootUnsub();
-    if (checklistRootUnsub) checklistRootUnsub();
+    [scheduleRootUnsub, checklistRootUnsub, notesRootUnsub, customRootUnsub, timingsRootUnsub].forEach(fn => { if (fn) fn(); });
 
-    // Schedules root (for calendar dots)
-    const scheduleRoot = ref(db, `users/${currentUid}/dailySchedules`);
-    rootUnsub = onValue(scheduleRoot, (snap) => {
+    scheduleRootUnsub = onValue(ref(db, `users/${currentUid}/dailySchedules`), (snap) => {
       schedules = snap.val() || {};
       updateUI();
       renderCalendar();
-    }, (err) => {
-      console.error('Schedule root error', err);
-      showToast('Sync error: ' + err.message, 'error');
-    });
+    }, (err) => { console.error(err); showToast('Sync error: ' + err.message, 'error'); });
 
-    // Checklists root (for calendar dots)
-    const checklistRoot = ref(db, `users/${currentUid}/checklists`);
-    checklistRootUnsub = onValue(checklistRoot, (snap) => {
+    checklistRootUnsub = onValue(ref(db, `users/${currentUid}/dailyChecklists`), (snap) => {
       checklists = snap.val() || {};
       renderChecklist();
       renderCalendar();
-    }, (err) => {
-      console.error('Checklist root error', err);
-    });
+    }, (err) => console.error(err));
+
+    notesRootUnsub = onValue(ref(db, `users/${currentUid}/dailyNotes`), (snap) => {
+      notesData = snap.val() || {};
+      // Only populate if user isn't actively editing
+      if (!notesTextarea.value || notesTextarea.value === currentNotesValue) {
+        loadNotesForDate();
+      }
+    }, (err) => console.error(err));
+
+    customRootUnsub = onValue(ref(db, `users/${currentUid}/customActivities`), (snap) => {
+      customActivities = snap.val() || {};
+      rebuildActivityDropdown(activitySelect.value);
+      renderCustomActivitiesList();
+    }, (err) => console.error(err));
+
+    timingsRootUnsub = onValue(ref(db, `users/${currentUid}/importantTimings`), (snap) => {
+      importantTimings = snap.val() || {};
+      renderTimings();
+    }, (err) => console.error(err));
   }
 
   // ---------- Date selection ----------
   function setSelectedDate(date) {
+    // Auto-save any pending notes before switching
+    if (notesTextarea.value !== currentNotesValue && currentNotesValue !== undefined) {
+      saveNotes(notesTextarea.value);
+    }
     if (date < parseDateKey(ACADEMIC_START)) date = parseDateKey(ACADEMIC_START);
     if (date > parseDateKey(ACADEMIC_END)) date = parseDateKey(ACADEMIC_END);
     selectedDate = date;
     currentMonth = new Date(date.getFullYear(), date.getMonth(), 1);
     updateUI();
     renderChecklist();
+    loadNotesForDate();
     renderCalendar();
   }
 
@@ -1346,106 +1239,248 @@
     headerDateDisplay.textContent = displayDate;
     selectedDateLabel.textContent = displayDate;
     dayOfWeekLabel.textContent = getDayName(selectedDate);
+    checklistDateLabel.textContent = displayDate;
 
     const dayEntries = schedules[key] || {};
     renderTimeline(dayEntries);
     updateStats(dayEntries);
+    updateLiveCards();
+  }
+
+  // ---------- Live cards (current / upcoming) ----------
+  function updateLiveCards() {
+    const now = new Date();
+    currentClock.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+
+    const key = formatDateKey(selectedDate);
+    const todayKey = formatDateKey(now);
+    const isToday = key === todayKey;
+    const entries = Object.entries(schedules[key] || {}).map(([id, v]) => ({ id, ...v }));
+
+    if (!isToday) {
+      currentCard.className = 'live-card neutral';
+      currentCard.style.background = '';
+      currentContent.innerHTML = `<div class="live-activity">📆 Not Today</div>
+        <div class="live-sub">Showing saved schedule. Live Current/Upcoming only reflects today.</div>`;
+      upcomingCard.className = 'live-card neutral';
+      upcomingContent.innerHTML = `<div class="live-sub">Live upcoming activity only shows for today's date.</div>`;
+      return;
+    }
+
+    const nowMins = now.getHours() * 60 + now.getMinutes();
+    entries.sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
+
+    let current = null, upcoming = null;
+    for (const e of entries) {
+      const s = timeToMinutes(e.startTime);
+      const en = timeToMinutes(e.endTime);
+      if (s <= nowMins && nowMins < en) current = e;
+      if (s > nowMins && !upcoming) upcoming = e;
+    }
+
+    // --- Current ---
+    if (current) {
+      const s = timeToMinutes(current.startTime), en = timeToMinutes(current.endTime);
+      const remaining = en - nowMins;
+      const style = getActivityStyle(current.activity);
+      currentCard.className = 'live-card';
+      currentCard.style.background = style.gradient;
+      let extra = '';
+      if (current.activity === 'New Event' && current.customActivity) extra = current.customActivity;
+      if (current.activity === 'Classes' || current.activity === 'Workshops') {
+        const p = [];
+        if (current.subject) p.push(current.subject);
+        if (current.facultyName) p.push(current.facultyName);
+        if (current.competency) p.push('C' + current.competency);
+        extra = p.join(' · ');
+      }
+      currentContent.innerHTML = `
+        <div class="live-activity"><span class="activity-icon">${style.icon}</span> ${escapeHtml(current.activity)}</div>
+        <div class="live-times">${formatTime12(current.startTime)} – ${formatTime12(current.endTime)}</div>
+        ${extra ? `<div class="live-sub">${escapeHtml(extra)}</div>` : ''}
+        <div class="live-meta">⏳ ${minutesToDuration(remaining)} remaining</div>
+      `;
+    } else {
+      currentCard.className = 'live-card neutral';
+      currentCard.style.background = '';
+      currentContent.innerHTML = `
+        <div class="live-activity">🕐 Free Time</div>
+        <div class="live-sub">No activity currently scheduled.</div>
+      `;
+    }
+
+    // --- Upcoming ---
+    if (upcoming) {
+      const s = timeToMinutes(upcoming.startTime);
+      const until = s - nowMins;
+      const style = getActivityStyle(upcoming.activity);
+      upcomingCard.className = 'live-card';
+      upcomingCard.style.background = style.gradient;
+      let extra = '';
+      if (upcoming.activity === 'New Event' && upcoming.customActivity) extra = upcoming.customActivity;
+      if (upcoming.activity === 'Classes' || upcoming.activity === 'Workshops') {
+        const p = [];
+        if (upcoming.subject) p.push(upcoming.subject);
+        if (upcoming.facultyName) p.push(upcoming.facultyName);
+        if (upcoming.competency) p.push('C' + upcoming.competency);
+        extra = p.join(' · ');
+      }
+      upcomingContent.innerHTML = `
+        <div class="live-activity"><span class="activity-icon">${style.icon}</span> ${escapeHtml(upcoming.activity)}</div>
+        <div class="live-times">${formatTime12(upcoming.startTime)} – ${formatTime12(upcoming.endTime)}</div>
+        ${extra ? `<div class="live-sub">${escapeHtml(extra)}</div>` : ''}
+        <div class="live-meta">▶ Starts in ${minutesToDuration(until)}</div>
+      `;
+    } else {
+      upcomingCard.className = 'live-card neutral';
+      upcomingCard.style.background = '';
+      upcomingContent.innerHTML = `<div class="live-sub">No Upcoming Activities.</div>`;
+    }
+  }
+
+  // Auto-refresh live cards while on Dashboard tab
+  setInterval(() => {
+    if (currentUid && !dashboardTab.classList.contains('hidden')) updateLiveCards();
+  }, 30000);
+
+  // ---------- Free time builder ----------
+  function buildTimelineWithFreeTime(entriesObj) {
+    const entries = Object.entries(entriesObj).map(([id, v]) => ({ id, ...v, isFree: false }));
+    entries.sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
+
+    if (entries.length === 0) {
+      return [{ isFree: true, startTime: '00:00', endTime: '23:59', _key: 'free-all' }];
+    }
+
+    const result = [];
+    let cursor = 0;
+    for (const e of entries) {
+      const s = timeToMinutes(e.startTime);
+      const en = timeToMinutes(e.endTime);
+      if (s > cursor) {
+        result.push({ isFree: true, startTime: minutesToTime(cursor), endTime: minutesToTime(s), _key: `free-${cursor}-${s}` });
+      }
+      result.push(e);
+      cursor = Math.max(cursor, en);
+    }
+    if (cursor < 1439) {
+      result.push({ isFree: true, startTime: minutesToTime(cursor), endTime: '23:59', _key: `free-${cursor}-end` });
+    }
+    return result;
   }
 
   // ---------- Timeline render ----------
   function renderTimeline(entriesObj) {
-    const entries = Object.entries(entriesObj).map(([id, val]) => ({ id, ...val }));
-    entries.sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
+    const timeline = buildTimelineWithFreeTime(entriesObj);
 
-    if (entries.length === 0) {
+    if (!entriesObj || Object.keys(entriesObj).length === 0) {
       timelineScroll.innerHTML = `<div class="empty-state"><div class="icon">📅</div><p>No activities yet.<br>Tap <strong>+ Add</strong> to start.</p></div>`;
       return;
     }
 
     let html = '';
-    entries.forEach(entry => {
-      const icon = ACTIVITY_ICONS[entry.activity] || '📌';
-      const start = formatTime12(entry.startTime);
-      const end = formatTime12(entry.endTime);
-      let detail = '';
-      if (entry.activity === 'New Event' && entry.customActivity) detail = entry.customActivity;
-      if (entry.activity === 'Classes' || entry.activity === 'Workshops') {
-        const parts = [];
-        if (entry.subject) parts.push(entry.subject);
-        if (entry.facultyName) parts.push(entry.facultyName);
-        if (entry.competency) parts.push('C' + entry.competency);
-        detail = parts.join(' · ');
+    timeline.forEach(item => {
+      if (item.isFree) {
+        const dur = timeToMinutes(item.endTime) - timeToMinutes(item.startTime);
+        html += `
+          <div class="timeline-item free-time">
+            <div class="timeline-time">${formatTime12(item.startTime)}<br><span style="font-weight:400;font-size:0.65rem;">${formatTime12(item.endTime)}</span></div>
+            <div class="timeline-content">
+              <div class="timeline-activity"><span class="activity-icon">🕐</span> Free Time</div>
+              <div class="timeline-details">${minutesToDuration(dur)}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        const style = getActivityStyle(item.activity);
+        const start = formatTime12(item.startTime);
+        const end = formatTime12(item.endTime);
+        let detail = '';
+        if (item.activity === 'New Event' && item.customActivity) detail = item.customActivity;
+        if (item.activity === 'Classes' || item.activity === 'Workshops') {
+          const p = [];
+          if (item.subject) p.push(item.subject);
+          if (item.facultyName) p.push(item.facultyName);
+          if (item.competency) p.push('C' + item.competency);
+          detail = p.join(' · ');
+        }
+        html += `
+          <div class="timeline-item" style="background:${style.gradient};">
+            <div class="timeline-time">${start}<br><span style="font-weight:400;font-size:0.65rem;">${end}</span></div>
+            <div class="timeline-content">
+              <div class="timeline-activity"><span class="activity-icon">${style.icon}</span> ${escapeHtml(item.activity)}</div>
+              ${detail ? `<div class="timeline-details">${escapeHtml(detail)}</div>` : ''}
+            </div>
+            <div class="timeline-actions">
+              <button class="icon-btn edit-btn" data-id="${item.id}" aria-label="Edit">✏️</button>
+              <button class="icon-btn delete-btn" data-id="${item.id}" aria-label="Delete">🗑️</button>
+            </div>
+          </div>
+        `;
       }
-      const style = getActivityStyle(entry.activity);
-      html += `
-        <div class="timeline-item" data-id="${entry.id}" style="background:${style.background};">
-          <div class="timeline-time">${start}<br><span style="font-weight:400;font-size:0.65rem;">${end}</span></div>
-          <div class="timeline-content">
-            <div class="timeline-activity"><span class="activity-icon">${icon}</span> ${entry.activity}</div>
-            ${detail ? `<div class="timeline-details">${detail}</div>` : ''}
-          </div>
-          <div class="timeline-actions">
-            <button class="icon-btn edit-btn" data-id="${entry.id}" aria-label="Edit">✏️</button>
-            <button class="icon-btn delete-btn" data-id="${entry.id}" aria-label="Delete">🗑️</button>
-          </div>
-        </div>
-      `;
     });
     timelineScroll.innerHTML = html;
 
-    timelineScroll.querySelectorAll('.edit-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => { e.stopPropagation(); openEditModal(btn.dataset.id); });
+    timelineScroll.querySelectorAll('.edit-btn').forEach(b => {
+      b.addEventListener('click', (e) => { e.stopPropagation(); openEditModal(b.dataset.id); });
     });
-    timelineScroll.querySelectorAll('.delete-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => { e.stopPropagation(); deleteEntry(btn.dataset.id); });
+    timelineScroll.querySelectorAll('.delete-btn').forEach(b => {
+      b.addEventListener('click', (e) => { e.stopPropagation(); deleteEntry(b.dataset.id); });
     });
   }
 
   // ---------- Stats ----------
   function updateStats(entriesObj) {
     const entries = Object.values(entriesObj);
-    const count = entries.length;
     let totalMins = 0;
-    let first = null, last = null;
     entries.forEach(e => {
-      const s = timeToMinutes(e.startTime);
-      const en = timeToMinutes(e.endTime);
-      totalMins += (en - s + 1440) % 1440;
-      if (!first || s < first.startMins) first = { startMins: s, name: e.activity };
-      if (!last || en > last.endMins) last = { endMins: en, name: e.activity };
+      const s = timeToMinutes(e.startTime), en = timeToMinutes(e.endTime);
+      totalMins += Math.max(0, en - s);
     });
     const freeMins = Math.max(0, 1440 - totalMins);
-    statActivities.textContent = count;
     statHours.textContent = minutesToDuration(totalMins);
     statFree.textContent = minutesToDuration(freeMins);
-    statFirstLast.innerHTML = count > 0
-      ? `${first.name}<br><span style="font-weight:400">to</span> ${last.name}`
-      : '—';
   }
 
-  // ---------- Delete schedule entry ----------
+  // ---------- Schedule CRUD ----------
+  function checkOverlap(entriesObj, start, end, excludeId) {
+    const s = timeToMinutes(start), e = timeToMinutes(end);
+    for (const [id, entry] of Object.entries(entriesObj)) {
+      if (id === excludeId) continue;
+      const es = timeToMinutes(entry.startTime), ee = timeToMinutes(entry.endTime);
+      if (s < ee && e > es) return entry;
+    }
+    return null;
+  }
+
   function deleteEntry(id) {
     if (!confirm('Delete this activity?')) return;
     const key = formatDateKey(selectedDate);
-    const entryRef = ref(db, `users/${currentUid}/dailySchedules/${key}/${id}`);
-    setLoading(true);
-    remove(entryRef)
+    remove(ref(db, `users/${currentUid}/dailySchedules/${key}/${id}`))
       .then(() => showToast('Activity deleted', 'success'))
-      .catch(err => showToast('Delete failed: ' + err.message, 'error'))
-      .finally(() => setLoading(false));
+      .catch(err => showToast('Delete failed: ' + err.message, 'error'));
   }
 
-  // ---------- Modal ----------
+  function rebuildActivityDropdown(selectedValue) {
+    const names = [...Object.keys(PREDEFINED_ACTIVITIES), ...Object.values(customActivities).map(a => a.name)];
+    const unique = [...new Set(names)];
+    if (selectedValue && !unique.includes(selectedValue)) unique.push(selectedValue);
+    activitySelect.innerHTML = unique.map(n => {
+      const s = getActivityStyle(n);
+      return `<option value="${escapeAttr(n)}">${s.icon} ${escapeAttr(n)}</option>`;
+    }).join('');
+    if (selectedValue && unique.includes(selectedValue)) activitySelect.value = selectedValue;
+  }
+
   function openAddModal() {
     modalTitle.textContent = 'Add Activity';
     editEntryId.value = '';
     startTimeInput.value = '08:00';
     endTimeInput.value = '09:00';
+    rebuildActivityDropdown('Study');
     activitySelect.value = 'Study';
     customEventInput.value = '';
-    subjectInput.value = '';
-    facultyInput.value = '';
-    competencyInput.value = '';
+    subjectInput.value = ''; facultyInput.value = ''; competencyInput.value = '';
     toggleConditionalFields();
     modalBackdrop.classList.add('show');
   }
@@ -1458,7 +1493,8 @@
     editEntryId.value = id;
     startTimeInput.value = entry.startTime || '08:00';
     endTimeInput.value = entry.endTime || '09:00';
-    activitySelect.value = entry.activity || 'Study';
+    rebuildActivityDropdown(entry.activity);
+    activitySelect.value = entry.activity;
     customEventInput.value = entry.customActivity || '';
     subjectInput.value = entry.subject || '';
     facultyInput.value = entry.facultyName || '';
@@ -1473,20 +1509,13 @@
     classWorkshopGroup.classList.toggle('hidden', !(act === 'Classes' || act === 'Workshops'));
   }
 
-  function closeModal() {
-    modalBackdrop.classList.remove('show');
-    editEntryId.value = '';
-  }
+  function closeModal() { modalBackdrop.classList.remove('show'); editEntryId.value = ''; }
 
   activityForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (loading) return;
-    const start = startTimeInput.value;
-    const end = endTimeInput.value;
+    const start = startTimeInput.value, end = endTimeInput.value;
     if (!start || !end) return showToast('Please set start and end time', 'error');
-    if (timeToMinutes(end) <= timeToMinutes(start) && !(start === '00:00' && end === '23:59')) {
-      return showToast('End time must be later than start time', 'error');
-    }
+    if (timeToMinutes(end) <= timeToMinutes(start)) return showToast('End time must be later than start time', 'error');
 
     const activity = activitySelect.value;
     const customActivity = activity === 'New Event' ? customEventInput.value.trim() : '';
@@ -1499,45 +1528,44 @@
 
     const key = formatDateKey(selectedDate);
     const entryId = editEntryId.value;
-    const now = Date.now();
+    const dayEntries = schedules[key] || {};
 
-    const entryData = {
-      startTime: start,
-      endTime: end,
-      activity,
-      customActivity,
-      subject,
-      facultyName,
-      competency,
-      updatedAt: now
+    // Overlap check (excluding current entry being edited)
+    if (checkOverlap(dayEntries, start, end, entryId)) {
+      return showToast('This activity overlaps with an existing one.', 'error');
+    }
+
+    const now = Date.now();
+    const data = {
+      startTime: start, endTime: end, activity, customActivity,
+      subject, facultyName, competency, updatedAt: now
     };
 
-    setLoading(true);
+    const saveBtn = $('saveActivityBtn');
+    saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
     try {
       if (entryId) {
-        await update(ref(db, `users/${currentUid}/dailySchedules/${key}/${entryId}`), entryData);
+        await update(ref(db, `users/${currentUid}/dailySchedules/${key}/${entryId}`), data);
         showToast('Activity updated', 'success');
       } else {
-        const newRef = push(ref(db, `users/${currentUid}/dailySchedules/${key}`));
-        await set(newRef, { ...entryData, createdAt: now });
+        const r = push(ref(db, `users/${currentUid}/dailySchedules/${key}`));
+        await set(r, { ...data, createdAt: now });
         showToast('Activity added', 'success');
       }
       closeModal();
     } catch (err) {
-      console.error(err);
       showToast('Save failed: ' + err.message, 'error');
     } finally {
-      setLoading(false);
+      saveBtn.disabled = false; saveBtn.textContent = 'Save';
     }
   });
 
-  // ---------- Checklist render ----------
+  // ---------- Checklist ----------
   function renderChecklist() {
     const key = formatDateKey(selectedDate);
     checklistDateLabel.textContent = selectedDate.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
 
-    const dayList = checklists[key] || {};
-    const tasks = Object.entries(dayList).map(([id, v]) => ({ id, ...v }));
+    const tasks = Object.entries(checklists[key] || {}).map(([id, v]) => ({ id, ...v }));
     tasks.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
     const total = tasks.length;
@@ -1557,14 +1585,14 @@
     }
 
     let html = '';
-    tasks.forEach(task => {
+    tasks.forEach(t => {
       html += `
-        <div class="checklist-item ${task.completed ? 'completed' : ''}" data-id="${task.id}">
-          <input type="checkbox" class="checklist-checkbox" data-id="${task.id}" ${task.completed ? 'checked' : ''}>
-          <div class="checklist-task">${escapeHtml(task.text || '')}</div>
+        <div class="checklist-item ${t.completed ? 'completed' : ''}" data-id="${t.id}">
+          <input type="checkbox" class="checklist-checkbox" data-id="${t.id}" ${t.completed ? 'checked' : ''}>
+          <div class="checklist-task">${escapeHtml(t.text || '')}</div>
           <div class="checklist-actions">
-            <button class="checklist-icon-btn edit-task-btn" data-id="${task.id}" aria-label="Edit">✏️</button>
-            <button class="checklist-icon-btn danger delete-task-btn" data-id="${task.id}" aria-label="Delete">🗑️</button>
+            <button class="checklist-icon-btn edit-task-btn" data-id="${t.id}" aria-label="Edit">✏️</button>
+            <button class="checklist-icon-btn danger delete-task-btn" data-id="${t.id}" aria-label="Delete">🗑️</button>
           </div>
         </div>
       `;
@@ -1582,14 +1610,10 @@
     });
   }
 
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
-
   async function toggleTask(id, completed) {
     const key = formatDateKey(selectedDate);
     try {
-      await update(ref(db, `users/${currentUid}/checklists/${key}/${id}`), { completed, updatedAt: Date.now() });
+      await update(ref(db, `users/${currentUid}/dailyChecklists/${key}/${id}`), { completed, updatedAt: Date.now() });
     } catch (err) {
       showToast('Update failed: ' + err.message, 'error');
       renderChecklist();
@@ -1598,29 +1622,25 @@
 
   async function editTask(id) {
     const key = formatDateKey(selectedDate);
-    const task = checklists[key]?.[id];
-    if (!task) return;
-    const newText = prompt('Edit task:', task.text || '');
+    const t = checklists[key]?.[id];
+    if (!t) return;
+    const newText = prompt('Edit task:', t.text || '');
     if (newText === null) return;
     const trimmed = newText.trim();
     if (!trimmed) return showToast('Task cannot be empty', 'error');
     try {
-      await update(ref(db, `users/${currentUid}/checklists/${key}/${id}`), { text: trimmed, updatedAt: Date.now() });
+      await update(ref(db, `users/${currentUid}/dailyChecklists/${key}/${id}`), { text: trimmed, updatedAt: Date.now() });
       showToast('Task updated', 'success');
-    } catch (err) {
-      showToast('Update failed: ' + err.message, 'error');
-    }
+    } catch (err) { showToast('Update failed: ' + err.message, 'error'); }
   }
 
   async function deleteTask(id) {
     if (!confirm('Delete this task?')) return;
     const key = formatDateKey(selectedDate);
     try {
-      await remove(ref(db, `users/${currentUid}/checklists/${key}/${id}`));
+      await remove(ref(db, `users/${currentUid}/dailyChecklists/${key}/${id}`));
       showToast('Task deleted', 'success');
-    } catch (err) {
-      showToast('Delete failed: ' + err.message, 'error');
-    }
+    } catch (err) { showToast('Delete failed: ' + err.message, 'error'); }
   }
 
   async function addTask() {
@@ -1630,11 +1650,285 @@
     const now = Date.now();
     checklistNewTask.value = '';
     try {
-      const newRef = push(ref(db, `users/${currentUid}/checklists/${key}`));
-      await set(newRef, { text, completed: false, createdAt: now, updatedAt: now });
+      const r = push(ref(db, `users/${currentUid}/dailyChecklists/${key}`));
+      await set(r, { text, completed: false, createdAt: now, updatedAt: now });
+    } catch (err) { showToast('Add failed: ' + err.message, 'error'); }
+  }
+
+  // ---------- Notes ----------
+  function setNotesStatus(text, type = 'muted') {
+    notesStatus.textContent = text;
+    notesStatus.className = 'notes-status ' + type;
+  }
+
+  function loadNotesForDate() {
+    const key = formatDateKey(selectedDate);
+    const val = notesData[key] || '';
+    notesTextarea.value = val;
+    currentNotesValue = val;
+    setNotesStatus('', 'muted');
+  }
+
+  async function saveNotes(value) {
+    if (!currentUid) return;
+    const key = formatDateKey(selectedDate);
+    setNotesStatus('Saving…', 'saving');
+    try {
+      if (value && value.trim()) {
+        await set(ref(db, `users/${currentUid}/dailyNotes/${key}`), value);
+      } else {
+        await remove(ref(db, `users/${currentUid}/dailyNotes/${key}`));
+      }
+      currentNotesValue = value;
+      setNotesStatus('Saved ✓', 'saved');
+      setTimeout(() => { if (notesStatus.textContent === 'Saved ✓') setNotesStatus('', 'muted'); }, 2000);
     } catch (err) {
-      showToast('Add failed: ' + err.message, 'error');
+      setNotesStatus('Error saving', 'error');
     }
+  }
+
+  notesTextarea.addEventListener('input', () => {
+    const val = notesTextarea.value;
+    if (notesSaveTimer) clearTimeout(notesSaveTimer);
+    setNotesStatus('Unsaved changes', 'muted');
+    notesSaveTimer = setTimeout(() => saveNotes(val), 900);
+  });
+
+  saveNotesBtn.addEventListener('click', () => {
+    if (notesSaveTimer) clearTimeout(notesSaveTimer);
+    saveNotes(notesTextarea.value);
+  });
+
+  // ---------- Custom Activities ----------
+  function renderCustomActivitiesList() {
+    const list = Object.entries(customActivities);
+    if (list.length === 0) {
+      customActivitiesList.innerHTML = `<div class="empty-state" style="padding: 20px;"><div class="icon">🎨</div><p>No custom activities yet. Tap <strong>+ New</strong> to add one.</p></div>`;
+      return;
+    }
+    let html = '';
+    list.forEach(([id, a]) => {
+      const gradient = `linear-gradient(135deg, ${a.color}, ${darken(a.color)})`;
+      html += `
+        <div class="activity-lib-item" data-id="${id}">
+          <div class="activity-lib-swatch" style="background:${gradient}">${a.icon || '📌'}</div>
+          <div class="activity-lib-name">${escapeHtml(a.name)}</div>
+          <button class="checklist-icon-btn edit-custom-btn" data-id="${id}" aria-label="Edit">✏️</button>
+          <button class="checklist-icon-btn danger delete-custom-btn" data-id="${id}" aria-label="Delete">🗑️</button>
+        </div>
+      `;
+    });
+    customActivitiesList.innerHTML = html;
+    customActivitiesList.querySelectorAll('.edit-custom-btn').forEach(b => {
+      b.addEventListener('click', () => openEditCustomActivity(b.dataset.id));
+    });
+    customActivitiesList.querySelectorAll('.delete-custom-btn').forEach(b => {
+      b.addEventListener('click', () => deleteCustomActivity(b.dataset.id));
+    });
+  }
+
+  function renderPredefinedActivitiesList() {
+    let html = '';
+    Object.entries(PREDEFINED_ACTIVITIES).forEach(([name, a]) => {
+      const gradient = `linear-gradient(135deg, ${a.color}, ${darken(a.color)})`;
+      html += `
+        <div class="activity-lib-item">
+          <div class="activity-lib-swatch" style="background:${gradient}">${a.icon}</div>
+          <div class="activity-lib-name">${escapeHtml(name)}</div>
+        </div>
+      `;
+    });
+    predefinedActivitiesList.innerHTML = html;
+  }
+
+  function openCustomActivityModal(context) {
+    customActivityModalContext = context;
+    $('customActivityModalTitle').textContent = 'New Custom Activity';
+    $('editCustomActivityId').value = '';
+    $('customActivityName').value = '';
+    $('customActivityColor').value = '#3b82f6';
+    $('customActivityIcon').value = '📌';
+    $('customActivityModal').classList.add('show');
+  }
+
+  function openEditCustomActivity(id) {
+    const a = customActivities[id];
+    if (!a) return;
+    customActivityModalContext = 'management';
+    $('customActivityModalTitle').textContent = 'Edit Custom Activity';
+    $('editCustomActivityId').value = id;
+    $('customActivityName').value = a.name;
+    $('customActivityColor').value = a.color || '#3b82f6';
+    $('customActivityIcon').value = a.icon || '📌';
+    $('customActivityModal').classList.add('show');
+  }
+
+  function closeCustomActivityModal() {
+    $('customActivityModal').classList.remove('show');
+    $('editCustomActivityId').value = '';
+  }
+
+  $('customActivityForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = $('customActivityName').value.trim();
+    const color = $('customActivityColor').value;
+    const icon = ($('customActivityIcon').value || '📌').trim();
+    if (!name) return showToast('Please enter a name', 'error');
+    if (PREDEFINED_ACTIVITIES[name]) return showToast('Name conflicts with a predefined activity', 'error');
+
+    const editId = $('editCustomActivityId').value;
+    const conflict = Object.entries(customActivities).find(([id, a]) => id !== editId && a.name === name);
+    if (conflict) return showToast('An activity with this name already exists', 'error');
+
+    try {
+      if (editId) {
+        await update(ref(db, `users/${currentUid}/customActivities/${editId}`), { name, color, icon, updatedAt: Date.now() });
+        showToast('Activity updated', 'success');
+      } else {
+        const r = push(ref(db, `users/${currentUid}/customActivities`));
+        await set(r, { name, color, icon, createdAt: Date.now() });
+        showToast('Activity created', 'success');
+        // If triggered from schedule modal, auto-select it
+        if (customActivityModalContext === 'schedule') {
+          setTimeout(() => { rebuildActivityDropdown(name); activitySelect.value = name; toggleConditionalFields(); }, 150);
+        }
+      }
+      closeCustomActivityModal();
+    } catch (err) { showToast('Save failed: ' + err.message, 'error'); }
+  });
+
+  async function deleteCustomActivity(id) {
+    if (!confirm('Delete this custom activity? Existing schedule entries will be preserved but will lose custom styling.')) return;
+    try {
+      await remove(ref(db, `users/${currentUid}/customActivities/${id}`));
+      showToast('Activity deleted', 'success');
+    } catch (err) { showToast('Delete failed: ' + err.message, 'error'); }
+  }
+
+  // ---------- Important Timings ----------
+  function classifyTiming(t) {
+    const today = formatDateKey(new Date());
+    const now = new Date();
+    const nowTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    if (!t.date) return 'general';
+    if (t.date < today) return 'past';
+    if (t.date === today) return t.time > nowTime ? 'upcoming-today' : 'past-today';
+    return 'future';
+  }
+
+  function formatDateBadge(t) {
+    if (!t.date) return 'General';
+    const today = formatDateKey(new Date());
+    if (t.date === today) return 'Today';
+    const d = parseDateKey(t.date);
+    return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
+  }
+
+  function renderTimings() {
+    const items = Object.entries(importantTimings).map(([id, v]) => ({ id, ...v }));
+    if (items.length === 0) {
+      timingsList.innerHTML = `<div class="empty-state"><div class="icon">⏰</div><p>No important timings yet.<br>Tap <strong>+ Add</strong> to create one.</p></div>`;
+      return;
+    }
+    // Sort: date-specific chronological, then undated by time
+    items.sort((a, b) => {
+      const aD = a.date || '9999-12-31';
+      const bD = b.date || '9999-12-31';
+      if (aD !== bD) return aD.localeCompare(bD);
+      return (a.time || '00:00').localeCompare(b.time || '00:00');
+    });
+
+    let html = '';
+    items.forEach(t => {
+      const cls = classifyTiming(t);
+      let clsName = 'timing-item';
+      if (cls === 'upcoming-today') clsName += ' upcoming-today';
+      else if (cls === 'future') clsName += ' future';
+      else if (cls === 'past' || cls === 'past-today') clsName += ' past';
+
+      html += `
+        <div class="timing-item ${clsName.includes('timing-item') ? clsName.replace('timing-item', '').trim() : ''}">
+          <div class="timing-time-block">
+            ${formatTime12(t.time)}
+            <div class="timing-date-badge">${escapeHtml(formatDateBadge(t))}</div>
+          </div>
+          <div class="timing-content">
+            <div class="timing-title">${escapeHtml(t.title)}</div>
+            ${t.notes ? `<div class="timing-notes-text">${escapeHtml(t.notes)}</div>` : ''}
+          </div>
+          <div class="timing-actions">
+            <button class="checklist-icon-btn edit-timing-btn" data-id="${t.id}" aria-label="Edit">✏️</button>
+            <button class="checklist-icon-btn danger delete-timing-btn" data-id="${t.id}" aria-label="Delete">🗑️</button>
+          </div>
+        </div>
+      `;
+    });
+    timingsList.innerHTML = html;
+    timingsList.querySelectorAll('.edit-timing-btn').forEach(b => {
+      b.addEventListener('click', () => openEditTiming(b.dataset.id));
+    });
+    timingsList.querySelectorAll('.delete-timing-btn').forEach(b => {
+      b.addEventListener('click', () => deleteTiming(b.dataset.id));
+    });
+  }
+
+  function openAddTiming() {
+    $('timingModalTitle').textContent = 'Add Important Timing';
+    $('editTimingId').value = '';
+    $('timingTitle').value = '';
+    $('timingTime').value = '18:00';
+    $('timingDate').value = '';
+    $('timingNotes').value = '';
+    $('timingModal').classList.add('show');
+  }
+
+  function openEditTiming(id) {
+    const t = importantTimings[id];
+    if (!t) return;
+    $('timingModalTitle').textContent = 'Edit Important Timing';
+    $('editTimingId').value = id;
+    $('timingTitle').value = t.title || '';
+    $('timingTime').value = t.time || '18:00';
+    $('timingDate').value = t.date || '';
+    $('timingNotes').value = t.notes || '';
+    $('timingModal').classList.add('show');
+  }
+
+  function closeTimingModal() {
+    $('timingModal').classList.remove('show');
+    $('editTimingId').value = '';
+  }
+
+  $('timingForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const title = $('timingTitle').value.trim();
+    const time = $('timingTime').value;
+    const date = $('timingDate').value;
+    const notes = $('timingNotes').value.trim();
+    if (!title) return showToast('Please enter a title', 'error');
+    if (!time) return showToast('Please select a time', 'error');
+
+    const editId = $('editTimingId').value;
+    const data = { title, time, date: date || '', notes, updatedAt: Date.now() };
+    try {
+      if (editId) {
+        await update(ref(db, `users/${currentUid}/importantTimings/${editId}`), data);
+        showToast('Timing updated', 'success');
+      } else {
+        const r = push(ref(db, `users/${currentUid}/importantTimings`));
+        await set(r, { ...data, createdAt: Date.now() });
+        showToast('Timing added', 'success');
+      }
+      closeTimingModal();
+    } catch (err) { showToast('Save failed: ' + err.message, 'error'); }
+  });
+
+  async function deleteTiming(id) {
+    if (!confirm('Delete this important timing?')) return;
+    try {
+      await remove(ref(db, `users/${currentUid}/importantTimings/${id}`));
+      showToast('Timing deleted', 'success');
+    } catch (err) { showToast('Delete failed: ' + err.message, 'error'); }
   }
 
   // ---------- Calendar ----------
@@ -1671,8 +1965,7 @@
         const dateKey = cell.dataset.date;
         if (!dateKey) return;
         if (dateKey < ACADEMIC_START || dateKey > ACADEMIC_END) {
-          showToast('Date outside academic year', 'error');
-          return;
+          showToast('Date outside academic year', 'error'); return;
         }
         setSelectedDate(parseDateKey(dateKey));
         switchTab('dashboard');
@@ -1685,49 +1978,56 @@
     tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
     dashboardTab.classList.toggle('hidden', name !== 'dashboard');
     checklistTab.classList.toggle('hidden', name !== 'checklist');
+    timingsTab.classList.toggle('hidden', name !== 'timings');
     calendarTab.classList.toggle('hidden', name !== 'calendar');
+    activitiesTab.classList.toggle('hidden', name !== 'activities');
     if (name === 'calendar') renderCalendar();
     if (name === 'checklist') renderChecklist();
+    if (name === 'timings') renderTimings();
+    if (name === 'activities') { renderCustomActivitiesList(); renderPredefinedActivitiesList(); }
   }
-
   tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
-  // ---------- Populate activities ----------
-  function populateActivities() {
-    activitySelect.innerHTML = ACTIVITIES.map(a =>
-      `<option value="${a}">${ACTIVITY_ICONS[a] || ''} ${a}</option>`
-    ).join('');
-  }
-
-  // ---------- Misc events ----------
-  document.getElementById('prevDayBtn').addEventListener('click', () => {
+  // ---------- Wire up navigation ----------
+  $('prevDayBtn').addEventListener('click', () => {
     const d = new Date(selectedDate); d.setDate(d.getDate() - 1);
     if (isWithinAcademic(d)) setSelectedDate(d);
     else showToast('Reached start of academic year', 'error');
   });
-  document.getElementById('nextDayBtn').addEventListener('click', () => {
+  $('nextDayBtn').addEventListener('click', () => {
     const d = new Date(selectedDate); d.setDate(d.getDate() + 1);
     if (isWithinAcademic(d)) setSelectedDate(d);
     else showToast('Reached end of academic year', 'error');
   });
-  document.getElementById('todayBtn').addEventListener('click', () => {
+  $('todayBtn').addEventListener('click', () => {
     const t = new Date();
     if (isWithinAcademic(t)) setSelectedDate(t);
     else { showToast('Today is outside the academic year. Showing start date.', 'info'); setSelectedDate(parseDateKey(ACADEMIC_START)); }
   });
 
-  document.getElementById('prevMonthBtn').addEventListener('click', () => { currentMonth.setMonth(currentMonth.getMonth() - 1); renderCalendar(); });
-  document.getElementById('nextMonthBtn').addEventListener('click', () => { currentMonth.setMonth(currentMonth.getMonth() + 1); renderCalendar(); });
+  $('prevMonthBtn').addEventListener('click', () => { currentMonth.setMonth(currentMonth.getMonth() - 1); renderCalendar(); });
+  $('nextMonthBtn').addEventListener('click', () => { currentMonth.setMonth(currentMonth.getMonth() + 1); renderCalendar(); });
 
-  document.getElementById('fabAddBtn').addEventListener('click', openAddModal);
-  document.getElementById('addActivityBtn').addEventListener('click', openAddModal);
-  document.getElementById('closeModalBtn').addEventListener('click', closeModal);
-  document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+  $('fabAddBtn').addEventListener('click', openAddModal);
+  $('addActivityBtn').addEventListener('click', openAddModal);
+  $('closeModalBtn').addEventListener('click', closeModal);
+  $('cancelModalBtn').addEventListener('click', closeModal);
   modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
   activitySelect.addEventListener('change', toggleConditionalFields);
+  $('quickAddActivityBtn').addEventListener('click', () => openCustomActivityModal('schedule'));
 
   checklistAddBtn.addEventListener('click', addTask);
   checklistNewTask.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addTask(); } });
+
+  addTimingBtn.addEventListener('click', openAddTiming);
+  $('closeTimingBtn').addEventListener('click', closeTimingModal);
+  $('cancelTimingBtn').addEventListener('click', closeTimingModal);
+  $('timingModal').addEventListener('click', (e) => { if (e.target === $('timingModal')) closeTimingModal(); });
+
+  addCustomActivityBtn.addEventListener('click', () => openCustomActivityModal('management'));
+  $('closeCustomActivityBtn').addEventListener('click', closeCustomActivityModal);
+  $('cancelCustomActivityBtn').addEventListener('click', closeCustomActivityModal);
+  $('customActivityModal').addEventListener('click', (e) => { if (e.target === $('customActivityModal')) closeCustomActivityModal(); });
 </script>
 </body>
 </html>

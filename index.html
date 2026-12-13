@@ -275,7 +275,7 @@
     .timeline-actions { display: flex; align-items: center; gap: 2px; }
     .icon-btn {
       background: rgba(255, 255, 255, 0.22); border: none;
-      width: 32px; height: 32px; border-radius: 30px;
+      width: 34px; height: 34px; border-radius: 30px;
       display: flex; align-items: center; justify-content: center;
       font-size: 0.9rem; cursor: pointer; color: #fff;
       transition: background 0.15s;
@@ -367,6 +367,8 @@
     .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
     .btn-secondary { background: var(--surface-soft); color: var(--text-primary); }
     .btn-secondary:hover { background: var(--border); }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-danger:hover { background: #dc2626; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35); }
     .btn-block { width: 100%; }
     .btn-link {
       background: transparent; border: none; color: var(--primary);
@@ -374,6 +376,24 @@
       padding: 6px 0; text-align: left; font-family: var(--font);
     }
     .btn-link:hover { text-decoration: underline; }
+
+    /* ---------- Clipboard Banner ---------- */
+    .clipboard-banner {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.09), rgba(139, 92, 246, 0.09));
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      animation: fadeIn 0.2s ease;
+    }
+    .clipboard-info { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .clipboard-info > div { min-width: 0; }
+    .clipboard-info strong { color: var(--primary); }
+    .clipboard-info .clipboard-detail { font-size: 0.72rem; color: var(--text-secondary); }
 
     /* ---------- Calendar ---------- */
     .calendar-header {
@@ -697,7 +717,25 @@
 
       <div class="flex justify-between items-center mb-2 mt-4">
         <h2 style="font-size: 1.1rem; font-weight: 600;">Daily Timeline</h2>
-        <button class="btn btn-primary" id="addActivityBtn" style="padding: 8px 16px; font-size: 0.8rem;">+ Add</button>
+        <div class="flex gap-2">
+          <button class="btn btn-secondary" id="copyDayBtn" style="padding: 8px 14px; font-size: 0.8rem;" title="Copy this day's schedule">📋 Copy</button>
+          <button class="btn btn-primary" id="addActivityBtn" style="padding: 8px 16px; font-size: 0.8rem;">+ Add</button>
+        </div>
+      </div>
+
+      <!-- Clipboard banner -->
+      <div id="clipboardBanner" class="clipboard-banner hidden">
+        <div class="clipboard-info">
+          <span style="font-size: 1.15rem;">📋</span>
+          <div>
+            <div style="font-weight: 600; font-size: 0.82rem;">Copied: <strong id="clipboardSourceLabel">—</strong></div>
+            <div class="clipboard-detail" id="clipboardDetails"></div>
+          </div>
+        </div>
+        <div class="flex gap-2 items-center">
+          <button class="btn btn-primary" id="pasteDayBtn" style="padding: 7px 14px; font-size: 0.78rem;">Paste here</button>
+          <button class="checklist-icon-btn danger" id="clearClipboardBtn" aria-label="Clear clipboard" title="Clear clipboard">✕</button>
+        </div>
       </div>
 
       <div class="timeline-container">
@@ -833,6 +871,7 @@
       </div>
 
       <div class="flex gap-2 mt-4">
+        <button type="button" class="btn btn-danger hidden" id="deleteActivityBtn" style="padding: 12px 14px; flex-shrink: 0;" title="Delete activity">🗑️</button>
         <button type="button" class="btn btn-secondary btn-block" id="cancelModalBtn">Cancel</button>
         <button type="submit" class="btn btn-primary btn-block" id="saveActivityBtn">Save</button>
       </div>
@@ -937,7 +976,6 @@
   const ACADEMIC_START = '2026-12-01';
   const ACADEMIC_END = '2027-11-30';
 
-  // Predefined activity library: icon + base colour (gradient derived automatically)
   const PREDEFINED_ACTIVITIES = {
     "Sleep":            { icon: "😴", color: "#4338ca" },
     "Morning PT":       { icon: "🏃", color: "#ea580c" },
@@ -972,17 +1010,18 @@
   // ---------- State ----------
   let selectedDate = new Date();
   let currentMonth = new Date();
-  let schedules = {};        // { date: { id: entry } }
-  let checklists = {};       // { date: { id: task } }
-  let notesData = {};        // { date: string }
-  let customActivities = {}; // { id: { name, color, icon } }
-  let importantTimings = {}; // { id: { title, time, date, notes } }
+  let schedules = {};
+  let checklists = {};
+  let notesData = {};
+  let customActivities = {};
+  let importantTimings = {};
   let currentUid = null;
 
-  // Unsubscribes
+  // Clipboard (persisted per-user in localStorage)
+  let scheduleClipboard = null; // { sourceKey, sourceLabel, entries, timestamp }
+
   let scheduleRootUnsub, checklistRootUnsub, notesRootUnsub, customRootUnsub, timingsRootUnsub;
 
-  // Modal context
   let customActivityModalContext = null;
   let notesSaveTimer = null;
   let currentNotesValue = '';
@@ -1017,19 +1056,15 @@
   const timingsTab = $('timingsTab'), calendarTab = $('calendarTab'), activitiesTab = $('activitiesTab');
   const tabBtns = document.querySelectorAll('.tab-btn');
 
-  // Checklist
   const checklistDateLabel = $('checklistDateLabel'), checklistList = $('checklistList');
   const checklistPct = $('checklistPct'), checklistProgressFill = $('checklistProgressFill');
   const checklistTotal = $('checklistTotal'), checklistCompleted = $('checklistCompleted'), checklistPending = $('checklistPending');
   const checklistNewTask = $('checklistNewTask'), checklistAddBtn = $('checklistAddBtn');
 
-  // Notes
   const notesTextarea = $('notesTextarea'), notesStatus = $('notesStatus'), saveNotesBtn = $('saveNotesBtn');
 
-  // Timings
   const timingsList = $('timingsList'), addTimingBtn = $('addTimingBtn');
 
-  // Activities
   const customActivitiesList = $('customActivitiesList'), predefinedActivitiesList = $('predefinedActivitiesList');
   const addCustomActivityBtn = $('addCustomActivityBtn');
 
@@ -1078,9 +1113,7 @@
     return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
   };
 
-  // Returns { icon, gradient } for any activity name (custom → predefined → fallback)
   function getActivityStyle(name) {
-    // Custom first (custom name takes precedence so edits appear)
     const custom = Object.values(customActivities).find(a => a.name === name);
     if (custom) {
       return {
@@ -1110,12 +1143,57 @@
     }, 2800);
   };
 
+  // ---------- Clipboard persistence ----------
+  const clipboardStorageKey = () => `dailySchedule.clipboard.${currentUid || 'anon'}`;
+
+  function saveClipboardToStorage() {
+    if (!currentUid) return;
+    try {
+      if (scheduleClipboard) {
+        localStorage.setItem(clipboardStorageKey(), JSON.stringify(scheduleClipboard));
+      } else {
+        localStorage.removeItem(clipboardStorageKey());
+      }
+    } catch (e) { /* ignore quota / private mode errors */ }
+  }
+
+  function loadClipboardFromStorage() {
+    if (!currentUid) { scheduleClipboard = null; return; }
+    try {
+      const raw = localStorage.getItem(clipboardStorageKey());
+      scheduleClipboard = raw ? JSON.parse(raw) : null;
+    } catch (e) { scheduleClipboard = null; }
+    renderClipboardBanner();
+  }
+
+  function renderClipboardBanner() {
+    const banner = $('clipboardBanner');
+    if (!banner) return;
+    if (!scheduleClipboard) {
+      banner.classList.add('hidden');
+      return;
+    }
+    banner.classList.remove('hidden');
+    $('clipboardSourceLabel').textContent = scheduleClipboard.sourceLabel || '—';
+    const count = Object.keys(scheduleClipboard.entries || {}).length;
+    $('clipboardDetails').textContent = `${count} activit${count === 1 ? 'y' : 'ies'} · Paste to any day`;
+  }
+
+  function clearClipboard() {
+    scheduleClipboard = null;
+    saveClipboardToStorage();
+    renderClipboardBanner();
+    showToast('Clipboard cleared', 'info');
+  }
+
   // ---------- Auth ----------
   function showLogin() {
     loginScreen.style.display = 'flex';
     appShell.classList.remove('visible');
     [scheduleRootUnsub, checklistRootUnsub, notesRootUnsub, customRootUnsub, timingsRootUnsub].forEach(fn => { if (fn) fn(); });
     schedules = {}; checklists = {}; notesData = {}; customActivities = {}; importantTimings = {};
+    scheduleClipboard = null;
+    renderClipboardBanner();
   }
   function showApp() {
     loginScreen.style.display = 'none';
@@ -1180,6 +1258,7 @@
     attachRootListeners();
     renderCalendar();
     renderPredefinedActivitiesList();
+    loadClipboardFromStorage();
   }
 
   function attachRootListeners() {
@@ -1199,7 +1278,6 @@
 
     notesRootUnsub = onValue(ref(db, `users/${currentUid}/dailyNotes`), (snap) => {
       notesData = snap.val() || {};
-      // Only populate if user isn't actively editing
       if (!notesTextarea.value || notesTextarea.value === currentNotesValue) {
         loadNotesForDate();
       }
@@ -1219,7 +1297,6 @@
 
   // ---------- Date selection ----------
   function setSelectedDate(date) {
-    // Auto-save any pending notes before switching
     if (notesTextarea.value !== currentNotesValue && currentNotesValue !== undefined) {
       saveNotes(notesTextarea.value);
     }
@@ -1231,6 +1308,7 @@
     renderChecklist();
     loadNotesForDate();
     renderCalendar();
+    renderClipboardBanner();
   }
 
   function updateUI() {
@@ -1247,7 +1325,7 @@
     updateLiveCards();
   }
 
-  // ---------- Live cards (current / upcoming) ----------
+  // ---------- Live cards ----------
   function updateLiveCards() {
     const now = new Date();
     currentClock.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
@@ -1260,10 +1338,14 @@
     if (!isToday) {
       currentCard.className = 'live-card neutral';
       currentCard.style.background = '';
+      currentCard.style.cursor = '';
+      currentCard.onclick = null;
       currentContent.innerHTML = `<div class="live-activity">📆 Not Today</div>
         <div class="live-sub">Showing saved schedule. Live Current/Upcoming only reflects today.</div>`;
       upcomingCard.className = 'live-card neutral';
       upcomingContent.innerHTML = `<div class="live-sub">Live upcoming activity only shows for today's date.</div>`;
+      upcomingCard.style.cursor = '';
+      upcomingCard.onclick = null;
       return;
     }
 
@@ -1278,13 +1360,14 @@
       if (s > nowMins && !upcoming) upcoming = e;
     }
 
-    // --- Current ---
     if (current) {
       const s = timeToMinutes(current.startTime), en = timeToMinutes(current.endTime);
       const remaining = en - nowMins;
       const style = getActivityStyle(current.activity);
       currentCard.className = 'live-card';
       currentCard.style.background = style.gradient;
+      currentCard.style.cursor = 'pointer';
+      currentCard.onclick = () => openEditModal(current.id);
       let extra = '';
       if (current.activity === 'New Event' && current.customActivity) extra = current.customActivity;
       if (current.activity === 'Classes' || current.activity === 'Workshops') {
@@ -1298,24 +1381,27 @@
         <div class="live-activity"><span class="activity-icon">${style.icon}</span> ${escapeHtml(current.activity)}</div>
         <div class="live-times">${formatTime12(current.startTime)} – ${formatTime12(current.endTime)}</div>
         ${extra ? `<div class="live-sub">${escapeHtml(extra)}</div>` : ''}
-        <div class="live-meta">⏳ ${minutesToDuration(remaining)} remaining</div>
+        <div class="live-meta">⏳ ${minutesToDuration(remaining)} remaining · tap to edit</div>
       `;
     } else {
       currentCard.className = 'live-card neutral';
       currentCard.style.background = '';
+      currentCard.style.cursor = '';
+      currentCard.onclick = null;
       currentContent.innerHTML = `
         <div class="live-activity">🕐 Free Time</div>
         <div class="live-sub">No activity currently scheduled.</div>
       `;
     }
 
-    // --- Upcoming ---
     if (upcoming) {
       const s = timeToMinutes(upcoming.startTime);
       const until = s - nowMins;
       const style = getActivityStyle(upcoming.activity);
       upcomingCard.className = 'live-card';
       upcomingCard.style.background = style.gradient;
+      upcomingCard.style.cursor = 'pointer';
+      upcomingCard.onclick = () => openEditModal(upcoming.id);
       let extra = '';
       if (upcoming.activity === 'New Event' && upcoming.customActivity) extra = upcoming.customActivity;
       if (upcoming.activity === 'Classes' || upcoming.activity === 'Workshops') {
@@ -1329,16 +1415,17 @@
         <div class="live-activity"><span class="activity-icon">${style.icon}</span> ${escapeHtml(upcoming.activity)}</div>
         <div class="live-times">${formatTime12(upcoming.startTime)} – ${formatTime12(upcoming.endTime)}</div>
         ${extra ? `<div class="live-sub">${escapeHtml(extra)}</div>` : ''}
-        <div class="live-meta">▶ Starts in ${minutesToDuration(until)}</div>
+        <div class="live-meta">▶ Starts in ${minutesToDuration(until)} · tap to edit</div>
       `;
     } else {
       upcomingCard.className = 'live-card neutral';
       upcomingCard.style.background = '';
+      upcomingCard.style.cursor = '';
+      upcomingCard.onclick = null;
       upcomingContent.innerHTML = `<div class="live-sub">No Upcoming Activities.</div>`;
     }
   }
 
-  // Auto-refresh live cards while on Dashboard tab
   setInterval(() => {
     if (currentUid && !dashboardTab.classList.contains('hidden')) updateLiveCards();
   }, 30000);
@@ -1374,7 +1461,7 @@
     const timeline = buildTimelineWithFreeTime(entriesObj);
 
     if (!entriesObj || Object.keys(entriesObj).length === 0) {
-      timelineScroll.innerHTML = `<div class="empty-state"><div class="icon">📅</div><p>No activities yet.<br>Tap <strong>+ Add</strong> to start.</p></div>`;
+      timelineScroll.innerHTML = `<div class="empty-state"><div class="icon">📅</div><p>No activities yet.<br>Tap <strong>+ Add</strong> to start, or use <strong>📋 Copy</strong> from another day.</p></div>`;
       return;
     }
 
@@ -1405,15 +1492,15 @@
           detail = p.join(' · ');
         }
         html += `
-          <div class="timeline-item" style="background:${style.gradient};">
+          <div class="timeline-item" data-id="${item.id}" style="background:${style.gradient};" title="Tap to edit">
             <div class="timeline-time">${start}<br><span style="font-weight:400;font-size:0.65rem;">${end}</span></div>
             <div class="timeline-content">
               <div class="timeline-activity"><span class="activity-icon">${style.icon}</span> ${escapeHtml(item.activity)}</div>
               ${detail ? `<div class="timeline-details">${escapeHtml(detail)}</div>` : ''}
             </div>
             <div class="timeline-actions">
-              <button class="icon-btn edit-btn" data-id="${item.id}" aria-label="Edit">✏️</button>
-              <button class="icon-btn delete-btn" data-id="${item.id}" aria-label="Delete">🗑️</button>
+              <button class="icon-btn edit-btn" data-id="${item.id}" aria-label="Edit" title="Edit">✏️</button>
+              <button class="icon-btn delete-btn" data-id="${item.id}" aria-label="Delete" title="Delete">🗑️</button>
             </div>
           </div>
         `;
@@ -1421,6 +1508,13 @@
     });
     timelineScroll.innerHTML = html;
 
+    // Whole-card tap → edit
+    timelineScroll.querySelectorAll('.timeline-item[data-id]').forEach(item => {
+      item.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        openEditModal(item.dataset.id);
+      });
+    });
     timelineScroll.querySelectorAll('.edit-btn').forEach(b => {
       b.addEventListener('click', (e) => { e.stopPropagation(); openEditModal(b.dataset.id); });
     });
@@ -1457,7 +1551,10 @@
     if (!confirm('Delete this activity?')) return;
     const key = formatDateKey(selectedDate);
     remove(ref(db, `users/${currentUid}/dailySchedules/${key}/${id}`))
-      .then(() => showToast('Activity deleted', 'success'))
+      .then(() => {
+        showToast('Activity deleted', 'success');
+        if (modalBackdrop.classList.contains('show')) closeModal();
+      })
       .catch(err => showToast('Delete failed: ' + err.message, 'error'));
   }
 
@@ -1481,6 +1578,7 @@
     activitySelect.value = 'Study';
     customEventInput.value = '';
     subjectInput.value = ''; facultyInput.value = ''; competencyInput.value = '';
+    $('deleteActivityBtn').classList.add('hidden');
     toggleConditionalFields();
     modalBackdrop.classList.add('show');
   }
@@ -1499,6 +1597,7 @@
     subjectInput.value = entry.subject || '';
     facultyInput.value = entry.facultyName || '';
     competencyInput.value = entry.competency || '';
+    $('deleteActivityBtn').classList.remove('hidden');
     toggleConditionalFields();
     modalBackdrop.classList.add('show');
   }
@@ -1530,7 +1629,6 @@
     const entryId = editEntryId.value;
     const dayEntries = schedules[key] || {};
 
-    // Overlap check (excluding current entry being edited)
     if (checkOverlap(dayEntries, start, end, entryId)) {
       return showToast('This activity overlaps with an existing one.', 'error');
     }
@@ -1559,6 +1657,63 @@
       saveBtn.disabled = false; saveBtn.textContent = 'Save';
     }
   });
+
+  // Delete from within the modal
+  $('deleteActivityBtn').addEventListener('click', () => {
+    const id = editEntryId.value;
+    if (!id) return;
+    deleteEntry(id); // confirmation inside; closes modal on success
+  });
+
+  // ---------- Copy / Paste Day ----------
+  function copyDaySchedule() {
+    const key = formatDateKey(selectedDate);
+    const entries = schedules[key] || {};
+    const count = Object.keys(entries).length;
+    if (count === 0) {
+      showToast('Nothing to copy — this day has no activities', 'error');
+      return;
+    }
+    // Deep clone to freeze the snapshot
+    const snapshot = JSON.parse(JSON.stringify(entries));
+    scheduleClipboard = {
+      sourceKey: key,
+      sourceLabel: selectedDate.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }),
+      entries: snapshot,
+      timestamp: Date.now()
+    };
+    saveClipboardToStorage();
+    renderClipboardBanner();
+    showToast(`Copied ${count} activit${count === 1 ? 'y' : 'ies'} from ${scheduleClipboard.sourceLabel}`, 'success');
+  }
+
+  async function pasteDaySchedule() {
+    if (!scheduleClipboard) return;
+    const targetKey = formatDateKey(selectedDate);
+    const targetEntries = schedules[targetKey] || {};
+    const targetCount = Object.keys(targetEntries).length;
+    const sourceCount = Object.keys(scheduleClipboard.entries || {}).length;
+
+    const targetLabel = selectedDate.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+    let msg = `Paste ${sourceCount} activit${sourceCount === 1 ? 'y' : 'ies'} from ${scheduleClipboard.sourceLabel} into ${targetLabel}?`;
+    if (targetCount > 0) {
+      msg += `\n\n⚠️ This will REPLACE the ${targetCount} existing activit${targetCount === 1 ? 'y' : 'ies'} on this day.`;
+    }
+    if (!confirm(msg)) return;
+
+    try {
+      // Atomic replace of the entire day node
+      const newDay = JSON.parse(JSON.stringify(scheduleClipboard.entries));
+      if (Object.keys(newDay).length === 0) {
+        await remove(ref(db, `users/${currentUid}/dailySchedules/${targetKey}`));
+      } else {
+        await set(ref(db, `users/${currentUid}/dailySchedules/${targetKey}`), newDay);
+      }
+      showToast(`Pasted ${sourceCount} activit${sourceCount === 1 ? 'y' : 'ies'}`, 'success');
+    } catch (err) {
+      showToast('Paste failed: ' + err.message, 'error');
+    }
+  }
 
   // ---------- Checklist ----------
   function renderChecklist() {
@@ -1788,7 +1943,6 @@
         const r = push(ref(db, `users/${currentUid}/customActivities`));
         await set(r, { name, color, icon, createdAt: Date.now() });
         showToast('Activity created', 'success');
-        // If triggered from schedule modal, auto-select it
         if (customActivityModalContext === 'schedule') {
           setTimeout(() => { rebuildActivityDropdown(name); activitySelect.value = name; toggleConditionalFields(); }, 150);
         }
@@ -1830,7 +1984,6 @@
       timingsList.innerHTML = `<div class="empty-state"><div class="icon">⏰</div><p>No important timings yet.<br>Tap <strong>+ Add</strong> to create one.</p></div>`;
       return;
     }
-    // Sort: date-specific chronological, then undated by time
     items.sort((a, b) => {
       const aD = a.date || '9999-12-31';
       const bD = b.date || '9999-12-31';
@@ -1847,7 +2000,7 @@
       else if (cls === 'past' || cls === 'past-today') clsName += ' past';
 
       html += `
-        <div class="timing-item ${clsName.includes('timing-item') ? clsName.replace('timing-item', '').trim() : ''}">
+        <div class="${clsName}">
           <div class="timing-time-block">
             ${formatTime12(t.time)}
             <div class="timing-date-badge">${escapeHtml(formatDateBadge(t))}</div>
@@ -2015,6 +2168,11 @@
   modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
   activitySelect.addEventListener('change', toggleConditionalFields);
   $('quickAddActivityBtn').addEventListener('click', () => openCustomActivityModal('schedule'));
+
+  // Copy / Paste Day
+  $('copyDayBtn').addEventListener('click', copyDaySchedule);
+  $('pasteDayBtn').addEventListener('click', pasteDaySchedule);
+  $('clearClipboardBtn').addEventListener('click', clearClipboard);
 
   checklistAddBtn.addEventListener('click', addTask);
   checklistNewTask.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addTask(); } });
